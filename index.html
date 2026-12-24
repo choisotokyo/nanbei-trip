@@ -12,10 +12,10 @@
 <style>
 :root{color-scheme:light;
 --bg:#f3f1ee;--card:#ffffff;--ink:#1b1b1f;--sub:#5f5e66;--line:#e4e1dc;
---red:#b5173f;--red2:#fbe7ec;--indigo:#2a3a8c;--ind2:#e7eaf8;--sun:#f2b705;--ok:#1d7a4a;--ok2:#e1f3e9;--warn:#a1520a;--warn2:#fdf0dc;
+--red:#b5173f;--red2:#fbe7ec;--pri:#0e6b74;--pri2:#e2f1f2;--gold:#8a6100;--gold2:#fff3cf;--indigo:#2a3a8c;--ind2:#e7eaf8;--sun:#f2b705;--ok:#1d7a4a;--ok2:#e1f3e9;--warn:#a1520a;--warn2:#fdf0dc;
 --shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#121215;--card:#1d1d22;--ink:#f1f0f3;--sub:#a9a8b2;--line:#2c2c33;--red:#ff5c85;--red2:#3a1520;--indigo:#9fb0ff;--ind2:#1f2442;--sun:#f6c63b;--ok:#6fd39a;--ok2:#163526;--warn:#f6b35c;--warn2:#3b2a10;--shadow:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121215;--card:#1d1d22;--ink:#f1f0f3;--sub:#a9a8b2;--line:#2c2c33;--red:#ff5c85;--red2:#3a1520;--indigo:#9fb0ff;--ind2:#1f2442;--sun:#f6c63b;--ok:#6fd39a;--ok2:#163526;--warn:#f6b35c;--warn2:#3b2a10;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121215;--card:#1d1d22;--ink:#f1f0f3;--sub:#a9a8b2;--line:#2c2c33;--red:#ff5c85;--red2:#3a1520;--pri:#5ccfd8;--pri2:#10363a;--gold:#f6c63b;--gold2:#3b2f0c;--indigo:#9fb0ff;--ind2:#1f2442;--sun:#f6c63b;--ok:#6fd39a;--ok2:#163526;--warn:#f6b35c;--warn2:#3b2a10;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121215;--card:#1d1d22;--ink:#f1f0f3;--sub:#a9a8b2;--line:#2c2c33;--red:#ff5c85;--red2:#3a1520;--pri:#5ccfd8;--pri2:#10363a;--gold:#f6c63b;--gold2:#3b2f0c;--indigo:#9fb0ff;--ind2:#1f2442;--sun:#f6c63b;--ok:#6fd39a;--ok2:#163526;--warn:#f6b35c;--warn2:#3b2a10;--shadow:none}}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-top:120px}
@@ -39,8 +39,8 @@ section.v{display:none}section.v.on{display:block}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pill.sos{background:#fff;color:#b5173f}
 .next{position:relative;margin:-38px auto 0;max-width:688px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center;z-index:2}
-.next .ic{grid-row:span 3;width:52px;height:52px;border-radius:16px;background:var(--red2);color:var(--red);display:grid;place-items:center}
-.next .lab{font-size:13px;font-weight:700;color:var(--red)}
+.next .ic{grid-row:span 3;width:52px;height:52px;border-radius:16px;background:var(--pri2);color:var(--pri);display:grid;place-items:center}
+.next .lab{font-size:13px;font-weight:700;color:var(--pri)}
 .next .what{font-size:18px;font-weight:800;line-height:1.35}
 .next .when{font-size:14px;color:var(--sub)}
 .next .when b{color:var(--ink);font-size:16px}
@@ -50,15 +50,15 @@ section.v{display:none}section.v.on{display:block}
 .tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
 .tile b{font-size:16px;line-height:1.3}
 .tile small{font-size:12.5px;color:var(--sub);line-height:1.35}
-.t-red .ic{background:var(--red2);color:var(--red)}.t-ind .ic{background:var(--ind2);color:var(--indigo)}.t-sun .ic{background:#fff3cc;color:#8a6200}.t-ok .ic{background:var(--ok2);color:var(--ok)}
+.t-red .ic{background:var(--red2);color:var(--red)}.t-pri .ic{background:var(--pri2);color:var(--pri)}.t-ind .ic{background:var(--ind2);color:var(--indigo)}.t-sun .ic{background:#fff3cc;color:#8a6200}.t-ok .ic{background:var(--ok2);color:var(--ok)}
 :root[data-theme=dark] .t-sun .ic{background:#3a3112;color:var(--sun)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-sun .ic{background:#3a3112;color:var(--sun)}}
 .sec{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
 .sec h2{font-size:20px;font-weight:900}
-.sec a,.sec button.lnk{margin-left:auto;font-size:14px;font-weight:700;color:var(--red);text-decoration:none;background:none;border:0;cursor:pointer;min-height:40px}
+.sec a,.sec button.lnk,.dsec a,.dsec button.lnk,button.lnk{margin-left:auto;font-size:14px;font-weight:700;color:var(--pri);text-decoration:none;background:none;border:0;cursor:pointer;min-height:40px}
 .prog{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.bar i{display:block;height:100%;background:var(--pri);border-radius:99px}
 
 /* ---- 共通の部品 ---- */
 .appbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(14px,env(safe-area-inset-top,0px)) 0 8px}
@@ -69,14 +69,14 @@ section.v{display:none}section.v.on{display:block}
 .chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 15px;min-height:42px;font-size:15px;font-weight:700;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
-.btn.pri{background:var(--red);color:#fff}
+.btn.pri{background:var(--pri);color:#fff}
 :root[data-theme=dark] .btn.pri{color:#1b0710}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#1b0710}}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
 .card h3{font-size:17px;font-weight:800;margin-bottom:6px}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px;line-height:1.5;white-space:nowrap}
-.b-ok{background:var(--ok2);color:var(--ok)}.b-no{background:var(--warn2);color:var(--warn)}.b-red{background:var(--red);color:#fff}
+.b-ok{background:var(--ok2);color:var(--ok)}.b-no{background:var(--warn2);color:var(--warn)}.b-red{background:var(--pri);color:#fff}
 .muted{color:var(--sub);font-size:14px}
 .foot{color:var(--sub);font-size:13px;margin:14px 2px}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -91,7 +91,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .tl .x{padding-top:5px;line-height:1.5}
 .tl .x small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
 .tl li.done{opacity:.45}
-.tl li.nowi .tm{color:var(--red)}
+.tl li.nowi .tm{color:var(--pri)}
 
 /* ---- 日程 ---- */
 .strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;scroll-snap-type:x proximity}
@@ -100,9 +100,9 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .dbtn .w{font-size:12px;color:var(--sub);font-weight:700}
 .dbtn .d{font:800 19px "Outfit",sans-serif;line-height:1.2}
 .dbtn .c{font-size:11px;color:var(--sub);max-width:54px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.dbtn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dbtn[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
 .dbtn[aria-pressed=true] .w,.dbtn[aria-pressed=true] .c{color:#fff}
-.dbtn.today:not([aria-pressed=true]){border-color:var(--red)}
+.dbtn.today:not([aria-pressed=true]){border-color:var(--pri)}
 .dbtn .dot{width:6px;height:6px;border-radius:50%;background:var(--warn);margin-top:2px}
 .dbtn .dot.no{visibility:hidden}
 .dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -127,13 +127,13 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 /* ---- ご飯 ---- */
 .search{width:100%;font-size:16px;padding:0 14px 0 42px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card) no-repeat 14px 50%/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");color:var(--ink)}
 .auto{display:flex;align-items:center;gap:10px;background:var(--ind2);color:var(--indigo);border-radius:14px;padding:10px 12px;margin:6px 0 8px;font-size:14px;font-weight:700}
-.auto button{margin-left:auto;border:0;background:none;color:inherit;font-weight:800;font-size:14px;min-height:36px;cursor:pointer;text-decoration:underline}
+.auto button{white-space:nowrap;flex:none;margin-left:auto;border:0;background:none;color:inherit;font-weight:800;font-size:14px;min-height:36px;cursor:pointer;text-decoration:underline}
 .shop{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
 .shop .top{display:flex;gap:8px;align-items:flex-start}
 .shop .n{font-size:17px;font-weight:800;line-height:1.35;flex:1}
 .stars{display:inline-flex;gap:2px;align-items:center;font-size:12px;color:var(--sub);white-space:nowrap;padding-top:4px}
 .stars i{width:7px;height:7px;border-radius:50%;background:var(--line)}
-.stars i.on{background:var(--red)}
+.stars i.on{background:var(--gold)}
 .shop .t{font-size:14.5px;margin-top:2px}
 .shop .p{display:inline-block;margin-top:6px;font:700 14px "Outfit","Noto Sans JP",sans-serif;color:var(--red);background:var(--red2);border-radius:8px;padding:2px 8px}
 .shop .a{font-size:13.5px;color:var(--sub);margin-top:6px}
@@ -154,7 +154,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .det table{width:100%;border-collapse:collapse;font-size:14.5px}
 .det td{padding:7px 4px;border-top:1px solid var(--line)}
 .det tr:first-child td{border-top:0}
-.det tr.td td{font-weight:800;color:var(--red)}
+.det tr.td td{font-weight:800;color:var(--pri)}
 .det td.w{width:3.2em;font-weight:700}
 .det .dtags,#mword{display:flex;flex-wrap:wrap;gap:6px}#mword span{background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px}.auto[hidden]{display:none}
 .det .dtags span{background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
@@ -173,9 +173,9 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .act .meta b{color:var(--sub);font-weight:700;font-size:13px}
 .act .m{font-size:13.5px;color:var(--sub);margin-top:6px}
 .act .acts{margin-top:10px}
-.act.closed{opacity:.6}
+.act.closed{opacity:.6}.ac .top{display:flex;gap:8px;align-items:center}.ac .n{font-size:19px;font-weight:900;flex:1}.ac .kind{font-size:14px;margin-top:3px;font-weight:600}.ac .facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.ac .f{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 8px;background:var(--bg)}.ac .f .i{width:14px;height:14px}.ac .f.fy{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}.ac .why{font-size:13.5px;color:var(--sub);margin-top:6px}.ac .acts{margin-top:12px;gap:8px;flex-wrap:wrap}.ac .acts .btn{min-height:40px;padding:8px 14px;font-size:14px}.ac .adet{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .shop .hrs{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin-top:6px;line-height:1.5}.shop .hrs .i{flex:none;margin-top:2px;width:15px;height:15px}.shop .hrs b{font-weight:700}.shop .hrs .off{color:var(--red);font-weight:700}
-.sc{padding:16px 16px 14px}.sc .n{font-size:19px;font-weight:900;letter-spacing:.01em}.sc .top{align-items:center}.sc .kind{font-size:14px;margin-top:3px;font-weight:600}.sc .facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.sc .why{font-size:13.5px;color:var(--sub);margin-top:4px;line-height:1.5}.sc .f{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border-radius:8px;padding:4px 9px;background:var(--bg);color:var(--ink)}.sc .f .i{width:14px;height:14px}.sc .f.fy{background:var(--red2);color:var(--red);font-family:"Outfit","Noto Sans JP",sans-serif;font-size:14px}.sc .f.rec{background:var(--sun2,#fff4cc);color:#7a5a00}.sc .offd{margin-top:6px;font-size:13px;font-weight:800;color:var(--red)}.sc .pick{margin-top:10px;font-size:14px;line-height:1.5;padding:8px 10px;border-left:3px solid var(--indigo);background:var(--ind2);border-radius:0 8px 8px 0}.sc .pick b{display:block;font-size:11.5px;color:var(--indigo);letter-spacing:.05em}.sc .acts{margin-top:12px;gap:8px}.sc .acts .btn{min-height:40px;padding:8px 14px;font-size:14px}.sc .f{font-size:12.5px;padding:3px 8px}.shop .m{font-size:14px;margin-top:4px;color:var(--ink)}.shop .fe{font-size:13.5px;margin-top:6px}.shop .fe b{color:var(--ok);margin-right:2px}.ph-note{font-size:11.5px;color:var(--sub);margin-top:6px}.shop .od{font-size:13.5px;margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--ind2)}.shop .od b{color:var(--indigo)}.pic{margin:-14px -16px 12px;position:relative;overflow:hidden;border-radius:18px 18px 0 0;background:var(--line)}.act .pic{border-radius:16px 16px 0 0}.pic img{display:block;width:100%;aspect-ratio:16/9;max-height:230px;object-fit:cover}.pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 5px;font-size:11.5px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}.pic figcaption span{display:block;opacity:.8;font-size:10px}.det .pic,.cpic{margin:0 0 12px!important;border-radius:14px!important}.ph.mrow{grid-template-columns:64px minmax(0,1fr) auto}.mth{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--line);display:block}.mthb{padding:0;border:0;background:none;cursor:zoom-in}#zoom{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:16px}#zoom[hidden]{display:none}#zoomi{max-width:100%;max-height:75vh;border-radius:12px}#zoomc{color:#ddd;font-size:12px;margin:0;text-align:center}#zoomx{position:absolute;top:14px;right:14px}.tipl{margin:4px 0 0;padding-left:1.1em}.tipl li{margin:6px 0;font-size:14px}
+.sc{padding:16px 16px 14px}.sc .n{font-size:19px;font-weight:900;letter-spacing:.01em}.sc .top{align-items:center}.sc .kind{font-size:14px;margin-top:3px;font-weight:600}.sc .facts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}.sc .why{font-size:13.5px;color:var(--sub);margin-top:4px;line-height:1.5}.sc .f{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;border-radius:8px;padding:4px 9px;background:var(--bg);color:var(--ink)}.sc .f .i{width:14px;height:14px}.sc .f.fy{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);font-family:"Outfit","Noto Sans JP",sans-serif;font-size:14px}.sc .f.rec{background:var(--gold2);color:var(--gold)}.sc .offd{margin-top:6px;font-size:13px;font-weight:800;color:var(--red)}.sc .pick{margin-top:10px;font-size:14px;line-height:1.5;padding:8px 10px;border-left:3px solid var(--indigo);background:var(--ind2);border-radius:0 8px 8px 0}.sc .pick b{display:block;font-size:11.5px;color:var(--indigo);letter-spacing:.05em}.sc .acts{margin-top:12px;gap:8px}.sc .acts .btn{min-height:40px;padding:8px 14px;font-size:14px}.sc .f{font-size:12.5px;padding:3px 8px}.shop .m{font-size:14px;margin-top:4px;color:var(--ink)}.shop .fe{font-size:13.5px;margin-top:6px}.shop .fe b{color:var(--ok);margin-right:2px}.ph-note{font-size:11.5px;color:var(--sub);margin-top:6px}.shop .od{font-size:13.5px;margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--ind2)}.shop .od b{color:var(--indigo)}.pic{margin:-14px -16px 12px;position:relative;overflow:hidden;border-radius:18px 18px 0 0;background:var(--line)}.act .pic{border-radius:16px 16px 0 0}.pic img{display:block;width:100%;aspect-ratio:16/9;max-height:230px;object-fit:cover}.pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 5px;font-size:11.5px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}.pic figcaption span{display:block;opacity:.8;font-size:10px}.det .pic,.cpic{margin:0 0 12px!important;border-radius:14px!important}.ph.mrow{grid-template-columns:64px minmax(0,1fr) auto}.mth{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--line);display:block}.mthb{padding:0;border:0;background:none;cursor:zoom-in}#zoom{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:16px}#zoom[hidden]{display:none}#zoomi{max-width:100%;max-height:75vh;border-radius:12px}#zoomc{color:#ddd;font-size:12px;margin:0;text-align:center}#zoomx{position:absolute;top:14px;right:14px}.tipl{margin:4px 0 0;padding-left:1.1em}.tipl li{margin:6px 0;font-size:14px}
 .empty{color:var(--sub);padding:24px 4px;text-align:center}
 
 /* ---- 便利 ---- */
@@ -201,7 +201,7 @@ ul.pl li:first-child{border-top:0}
 ul.pl li b{color:var(--ink)}
 .chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
 .chk:first-child{border-top:0}
-.chk input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--red)}
+.chk input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--pri)}
 .chk.done span{text-decoration:line-through;color:var(--sub)}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -213,7 +213,7 @@ th{font-size:12.5px;color:var(--sub);font-weight:700}
 nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
 nav.tab a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:62px;text-decoration:none;color:var(--sub);font-size:12px;font-weight:700}
 nav.tab a svg{width:25px;height:25px}
-nav.tab a[aria-current=page]{color:var(--red)}
+nav.tab a[aria-current=page]{color:var(--pri)}
 nav.tab a[aria-current=page] svg{stroke-width:2.4}
 @media(min-width:760px){nav.tab{max-width:720px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
 
@@ -225,7 +225,7 @@ nav.tab a[aria-current=page] svg{stroke-width:2.4}
 .show .x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;min-height:48px;min-width:48px;border-radius:999px;border:0;background:#eee;color:#111;font-size:16px;font-weight:800;padding:0 16px;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
 .toast.on{opacity:1}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -416,7 +416,7 @@ const CITY={
  iquitos:{es:'Iquitos',n:'イキトス',lat:-3.75,lon:-73.25,alt:'アマゾン（低地）',dx:12,dy:5,anc:'start',cc:'Peru'},
  cusco:{es:'Cusco',sh:'クスコ',n:'クスコ',lat:-13.53,lon:-71.97,alt:'標高 約3,400m',dx:12,dy:16,anc:'start',main:'クスコ周辺',cc:'Peru',bx:0,by:28,ba:'middle'},
  ollanta:{es:'Ollantaytambo',n:'オリャンタイタンボ',lat:-13.26,lon:-72.26,alt:'',hide:1,cc:'Peru',bx:0,by:28,ba:'middle'},
- aguas:{es:'Aguas Calientes, Machu Picchu Pueblo',sh:'マチュ村',n:'アグアスカリエンテス',lat:-13.15,lon:-72.53,alt:'マチュピチュの麓',hide:1,cc:'Peru',bx:-4,by:-14,ba:'start',big:'アグアスカリエンテス（マチュピチュ）'},
+ aguas:{es:'Aguas Calientes, Machu Picchu Pueblo',sh:'マチュ村',sh2:'マチュピチュ村',n:'アグアスカリエンテス',lat:-13.15,lon:-72.53,alt:'マチュピチュの麓',hide:1,cc:'Peru',bx:-4,by:-14,ba:'start',big:'アグアスカリエンテス（マチュピチュ）'},
  lapaz:{es:'La Paz',n:'ラパス',lat:-16.50,lon:-68.15,alt:'空港は標高 約4,070m',dx:12,dy:5,anc:'start',cc:'Bolivia'},
  uyuni:{es:'Uyuni',n:'ウユニ',lat:-20.46,lon:-66.83,alt:'標高 約3,650m',dx:12,dy:5,anc:'start',cc:'Bolivia'},
  scz:{es:'Santa Cruz de la Sierra',n:'サンタクルス（乗り継ぎ）',lat:-17.78,lon:-63.18,alt:'',dx:-34,dy:24,anc:'start',main:'サンタクルス',cc:'Bolivia'}
@@ -493,10 +493,10 @@ function renderTiles(){
   const cn0=cityNow(),cn=CITY[cn0]&&CITY[cn0].lat?CITY[cn0].n:'リマ';
   const stayNow=phase==='during'?DAYS[cur].stay:'';
   $('tiles').innerHTML=[
-   inTrip(cn0)?['red','food','今のご飯',cn+'・'+SCN[autoScene(cn0)],'data-food="now"']:['red','food','ご飯を探す','町ごとに'+SHOPS.length+'軒','data-food="all"'],
+   inTrip(cn0)?['pri','food','今のご飯',(CITY[cn0].sh2||cn)+'・'+(autoScene(cn0)==='all'?'今開いている店':SCN[autoScene(cn0)]),'data-food="now"']:['pri','food','ご飯を探す','町ごとに'+SHOPS.length+'軒','data-food="all"'],
    ['ind','bed','宿を見せる',stayNow&&!/バス/.test(stayNow)?'タクシーで見せる':'宿の名前を大きく','data-stay="1"'],
    ['ok t-wide','walk',inTrip(cn0)&&phase==='during'?'スキマ時間・あそび':'あそび',inTrip(cn0)&&phase==='during'?gapLabel():'町ごとに'+ACTS.length+'件','data-play="now"'],['sun','talk','見せる言葉','いくら？トイレは？','data-jump="talk"'],
-   ['ok','yen','円に換算','ソル・Bs・ドル','data-jump="yen"'],['red','sos','困った時','お腹・お金・盗難・雨…','data-jump="trouble"']
+   ['ok','yen','円に換算','ソル・Bs・ドル','data-jump="yen"'],['red t-wide','sos','困った時','お腹・お金・盗難・雨…','data-jump="trouble"']
   ].map(([c,i,b,s,a])=>'<button class="tile t-'+c+'" type="button" '+a+'><span class="ic">'+ic(i)+'</span><b>'+esc(b)+'</b><small>'+esc(s)+'</small></button>').join('');
 }
 function renderLower(){
@@ -688,7 +688,7 @@ const ACTS=[
 
 const SCN={all:'全部',morning:'朝ごはん',lunch:'お昼',cheap:'安く',group:'6人で夕食',late:'深夜',airport:'移動の前',sick:'体調が悪い時'};
 function sceneNow(){const nx=EVENTS.find(e=>e.t>now);if(phase==='during'&&nx&&/air|train|bus/.test(nx.it.k)&&nx.t-now<4*36e5)return 'airport';const h=now.getHours();return h>=5&&h<10?'morning':h<15&&h>=10?'lunch':h>=15&&h<17?'cheap':h>=17&&h<22?'group':'late'}
-let fc='all',fs='all',fq='',autoOn=false;
+let fc='all',fs='all',fq='',autoOn=false,foodTouched=false;
 function timeScene(){const h=now.getHours();return h>=5&&h<10?'morning':h<15&&h>=10?'lunch':h>=15&&h<17?'cheap':h>=17&&h<22?'group':'late'}
 /* 営業時間が分かっている店：今開いているか（分からない店は null） */
 function openAt(x,dt){const hr=dt.getHours()+dt.getMinutes()/60,wd=dt.getDay();if(x.w){const td=x.w[wd],yd=x.w[(wd+6)%7];if(yd&&yd.some(([a,b])=>b>24&&hr+24<b))return true;if(!td)return null;return td.some(([a,b])=>hr>=a&&hr<b)}if(!x.h)return null;let h2=hr;const [a,b]=x.h;if(b&&b>24&&h2<5)h2+=24;if(a!==null&&h2<a)return false;if(b!==null&&h2>=b)return false;return true}
@@ -709,7 +709,7 @@ function shopCard(s){const i=SHOPS.indexOf(s),op=phase==='during'&&s.w?openNow(s
  const off=s.w?DAYS.filter(x=>(x.c===s.c||x.c0===s.c)&&s.w[pd(x.d).getDay()]&&!s.w[pd(x.d).getDay()].length&&!(phase==='during'&&x.d<tk)).map(x=>dayLabel(x)+'（'+WDJ[pd(x.d).getDay()]+'）'):[];
  return '<article class="shop sc">'+shopPic(s)+
  '<div class="top"><span class="n" data-det="'+i+'" role="button" tabindex="0">'+esc(s.n)+'</span>'+(op===true?'<span class="badge b-ok">営業中</span>':op===false?'<span class="badge b-no">閉まっている</span>':'')+'</div>'+
- '<div class="kind">'+esc(s.t)+'<span class="muted">　'+esc(CITY[s.c].n)+'</span></div>'+(s.m&&!o?'<div class="why">'+esc(oneLine(s.m))+'</div>':'')+
+ '<div class="kind">'+esc(s.t)+'<span class="muted">　'+esc(CITY[s.c].sh2||CITY[s.c].n)+'</span></div>'+(s.m&&!o?'<div class="why">'+esc(oneLine(s.m))+'</div>':'')+
  '<div class="facts">'+(y?'<span class="f fy">'+esc(y)+'</span>':'')+(h?'<span class="f hr">'+ic('clock')+esc(h)+'</span>':'')+(s.k>=3?'<span class="f rec">★ '+s.k+'サイト推薦</span>':'')+'</div>'+
  (off.length?'<div class="offd">'+esc(off.join('・'))+'は休み</div>':'')+
  (o?'<div class="pick"><b>頼むなら</b>'+esc(o)+'</div>':'')+
@@ -721,7 +721,7 @@ function renderShops(){
   const q=fq.trim().toLowerCase();
   let list=SHOPS.filter(s=>(fc==='all'||s.c===fc)&&(fs==='all'||s.s.includes(fs))&&(!q||(s.n+s.a+s.t+s.m+(s.od||'')+CITY[s.c].n).toLowerCase().includes(q)));
   if(autoOn)list=list.filter(x=>openNow(x)!==false);
-  if(fc!=='all')list=list.slice().sort((a,b)=>b.k-a.k);
+  if(fc!=='all')list=list.slice().sort((a,b)=>{if(phase==='during'){const oa=openNow(a)===true?1:openNow(a)===false?-1:0,ob=openNow(b)===true?1:openNow(b)===false?-1:0;if(oa!==ob)return ob-oa}return b.k-a.k});
   $('shops').innerHTML=(list.length?'<p class="ph-note" style="margin:4px 2px 8px">店名か「くわしく」で、写真・営業時間・頼み方が見られます。</p>':'')+(list.length?list.map(shopCard).join(''):'<div class="empty">この条件の店はありません。<br><button class="btn" type="button" id="loosen" style="margin-top:10px">場面を「全部」にする</button></div>');
   if(list.length)$('shops').insertAdjacentHTML('beforeend','<p class="note">時計マークの営業時間は、ほとんどがGoogleマップの情報（2026年12月に確認）。Googleマップに出ていない店はほかのサイトの情報で、「くわしく」に出どころを書いています。祝日などで変わることがあります。</p>');
   document.querySelectorAll('#fcity [aria-pressed=true],#fscene [aria-pressed=true]').forEach(b=>{const r=b.parentElement;r.scrollLeft=b.offsetLeft-r.offsetLeft-16});
@@ -859,7 +859,9 @@ function renderActs(){
  if(pt==='gap'){pa.hidden=false;pa.innerHTML=ic('info')+'<span>'+esc(gapLabel())+'。この時間で行けて、今開いているもの</span><button type="button" id="pautooff">解除</button>'}else pa.hidden=true;
  let L=ACTS.filter(a=>(pc==='all'||a.c===pc)&&(pt==='all'||pt==='gap'||a.g.includes(pt)));
  if(pt==='gap')L=L.filter(a=>!a.g.includes('closed')&&a.d<=g&&actOpen(a,now)!==false);
- $('acts').innerHTML=L.length?L.map(a=>{const op=phase==='during'?actOpen(a,now):null;return '<article class="act'+(a.g.includes('closed')?' closed':'')+'">'+imgFig('a:'+ACTS.indexOf(a),a.n+'（イメージ）')+'<div class="n">'+esc(a.n)+(a.g.includes('closed')?' <span class="badge b-no">閉鎖中の情報あり</span>':'')+(op===false?' <span class="badge b-no">今は閉まっている時間</span>':'')+'</div><div class="muted" style="font-size:13px">'+esc(CITY[a.c].n)+'</div><div class="t">'+esc(a.t)+'</div><div class="meta">'+(a.dt?'<b>時間</b><span>'+esc(a.dt)+'</span>':'')+(a.h?'<b>開いている</b><span>'+esc(a.h)+'</span>':'')+(a.p?'<b>料金</b><span>'+esc(a.p)+'</span>':'')+'</div>'+(a.m?'<div class="m">'+esc(a.m)+'</div>':'')+'<div class="acts"><a class="btn pri" href="'+gimg(a.q.split(',')[0])+'" target="_blank" rel="noopener">'+ic('walk')+'写真を見る</a><a class="btn" href="'+gmap(a.q)+'" target="_blank" rel="noopener">'+ic('pin')+'地図</a><a class="btn" href="'+gdir(a.q)+'" target="_blank" rel="noopener">'+ic('map')+'ここまでの道</a></div></article>'}).join(''):'<div class="empty">'+(pt==='gap'?'今の空き時間に合うものは見つかりませんでした。':'この条件のものはありません。')+'<br><button class="btn" type="button" id="ploosen" style="margin-top:10px">全部を見る</button></div>';
+ $('acts').innerHTML=L.length?L.map(a=>{const op=phase==='during'?actOpen(a,now):null,y=yenShort(a.p)||(/無料/.test(a.p||'')?'無料':''),hh=oneLine(a.h);
+  return '<article class="act ac'+(a.g.includes('closed')?' closed':'')+'">'+imgFig('a:'+ACTS.indexOf(a),a.n+'（イメージ）')+'<div class="top"><span class="n">'+esc(a.n)+'</span>'+(a.g.includes('closed')?'<span class="badge b-no">閉鎖中の情報</span>':op===true?'<span class="badge b-ok">開いている</span>':op===false?'<span class="badge b-no">閉まっている</span>':'')+'</div><div class="kind">'+esc(a.t)+'<span class="muted">　'+esc((CITY[a.c].sh2||CITY[a.c].n))+'</span></div><div class="facts">'+(a.dt?'<span class="f">⏱ '+esc(oneLine(a.dt))+'</span>':'')+(y?'<span class="f fy">'+esc(y)+'</span>':'')+(hh&&hh.length<=26?'<span class="f">'+ic('clock')+esc(hh)+'</span>':'')+'</div>'+(a.m?'<div class="why">'+esc(oneLine(a.m))+'</div>':'')+'<div class="acts"><a class="btn pri" href="'+gimg(a.q.split(',')[0])+'" target="_blank" rel="noopener">写真を見る</a><a class="btn" href="'+gmap(a.q)+'" target="_blank" rel="noopener">'+ic('pin')+'地図</a><button class="btn" type="button" data-actd="'+ACTS.indexOf(a)+'">くわしく</button></div>'+'<div class="adet" hidden><div class="meta">'+(a.dt?'<b>時間</b><span>'+esc(a.dt)+'</span>':'')+(a.h?'<b>開いている</b><span>'+esc(a.h)+'</span>':'')+(a.p?'<b>料金</b><span>'+esc(a.p)+'</span>':'')+'</div>'+(a.m?'<div class="m">'+esc(a.m)+'</div>':'')+'</div></article>'}).join(''):'<div class="empty">'+(pt==='gap'?'今の空き時間に合うものは見つかりませんでした。':'この条件のものはありません。')+'<br><button class="btn" type="button" id="ploosen" style="margin-top:10px">全部を見る</button></div>';
+ document.querySelectorAll('#pcity [aria-pressed=true],#ptag [aria-pressed=true]').forEach(b=>{const r=b.parentElement;r.scrollLeft=b.offsetLeft-r.offsetLeft-16});
 }
 function showBig(es,ja){lastFocus=document.activeElement;$('show-es').textContent=es;$('show-ja').textContent=ja||'';$('show').classList.add('on');$('showx').focus()}
 function hideBig(){$('show').classList.remove('on');if(lastFocus)lastFocus.focus()}
@@ -876,6 +878,8 @@ function route(){
   if(v==='map')requestAnimationFrame(()=>{drawMap();renderCity()});
   if(v==='schedule')requestAnimationFrame(renderStrip);
   if(v==='home')renderHome();
+  if(v==='play'||v==='food')requestAnimationFrame(()=>document.querySelectorAll('#'+v+' .chips [aria-pressed=true]').forEach(b=>{const r=b.parentElement;r.scrollLeft=b.offsetLeft-r.offsetLeft-16}));
+  if(v==='food'&&phase==='during'&&!foodTouched&&!fq&&fc==='all'&&inTrip(cityNow())){const c=cityNow();fc=c;fs='all';autoOn=false;renderShops()}
   if(pendingJump){const id=pendingJump;pendingJump=null;requestAnimationFrame(()=>{const el=$(id);if(el)el.scrollIntoView({block:'start'})})}
   else if(lastV!==v)window.scrollTo(0,0);
   lastV=v;
@@ -890,7 +894,7 @@ document.addEventListener('click',e=>{
   if(t.id==='prev'){setDay(sel-1);return}
   if(t.id==='nxt'){setDay(sel+1);return}
   if(d.food){if(d.food==='now')setAuto();else{fc=d.food;fs='all';autoOn=false}fq='';$('q').value='';renderShops();go('food');return}
-  if(d.fc){fc=d.fc;autoOn=false;renderShops();return}
+  if(d.fc){fc=d.fc;autoOn=false;foodTouched=true;renderShops();return}
   if(d.fs){fs=d.fs;autoOn=false;renderShops();return}
   if(t.id==='autooff'||t.id==='loosen'){fs='all';autoOn=false;if(t.id==='autooff')fc='all';renderShops();return}
   if(d.city){selCity=d.city;if(!$('map').classList.contains('on'))go('map');else{drawMap();renderCity()}return}
@@ -898,6 +902,7 @@ document.addEventListener('click',e=>{
   if(d.ph!==undefined){const p=PH[+d.ph];showBig(p[0],p[2]);return}
   if(d.showname){showBig(d.showname,'このお店に行きたいです');return}
   if(d.zoom){const x=IMG[d.zoom];if(x){$('zoomi').src=x[0];$('zoomc').textContent=(DNAME(d.zoom)||'')+'　撮影 '+x[1]+'・'+x[2]+'・Wikimedia Commons';$('zoom').hidden=false}return}
+  if(d.actd!==undefined){const el=t.closest('.ac').querySelector('.adet');el.hidden=!el.hidden;t.textContent=el.hidden?'くわしく':'閉じる';return}
   if(d.dish){showBig(d.dish,'これをください');return}
   if(d.mt){mt=d.mt;renderMenu();return}
   if(d.det!==undefined){openDet(+d.det);return}
