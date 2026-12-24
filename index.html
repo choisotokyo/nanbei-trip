@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>南米卒業旅行アプリ</title>
+<meta name="claude:search" content="ペルーとボリビアを回る旅行のためのスマホ向けガイドアプリ。今日の予定と次の予定までの時間、日ごとの日程、ルートの地図、町と時間に合わせたご飯の店、緊急連絡先、店員に見せる大きなスペイン語、円への換算、持ち物チェックを下のタブで切り替えて使う。アンデスの山の絵と赤・藍・黄の配色で、旅のしおりや旅程表アプリに近い。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f3f1ee;--card:#ffffff;--ink:#1b1b1f;--sub:#5f5e66;--line:#e4e1dc;
+--red:#b5173f;--red2:#fbe7ec;--indigo:#2a3a8c;--ind2:#e7eaf8;--sun:#f2b705;--ok:#1d7a4a;--ok2:#e1f3e9;--warn:#a1520a;--warn2:#fdf0dc;
+--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121215;--card:#1d1d22;--ink:#f1f0f3;--sub:#a9a8b2;--line:#2c2c33;--red:#ff5c85;--red2:#3a1520;--indigo:#9fb0ff;--ind2:#1f2442;--sun:#f6c63b;--ok:#6fd39a;--ok2:#163526;--warn:#f6b35c;--warn2:#3b2a10;--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121215;--card:#1d1d22;--ink:#f1f0f3;--sub:#a9a8b2;--line:#2c2c33;--red:#ff5c85;--red2:#3a1520;--indigo:#9fb0ff;--ind2:#1f2442;--sun:#f6c63b;--ok:#6fd39a;--ok2:#163526;--warn:#f6b35c;--warn2:#3b2a10;--shadow:none}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button{font-family:inherit}
+h1,h2,h3{margin:0;line-height:1.2}
+.num{font-family:"Outfit","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+section.v{display:none}section.v.on{display:block}
+
+/* ---- ホーム ---- */
+.hero{position:relative;color:#fff;background:#2a3a8c;overflow:hidden}
+.hero svg.scene{display:block;width:100%;height:clamp(250px,46vh,380px)}
+.hero .txt{position:absolute;inset:auto 0 0 0;padding:0 16px 54px;max-width:720px;margin:0 auto}
+.hero .kick{font-size:15px;font-weight:700;opacity:.92}
+.hero h1{text-wrap:balance;font-size:clamp(28px,7.6vw,44px);font-weight:900;line-height:1.08;margin-top:2px;text-shadow:0 1px 12px rgba(0,0,0,.25)}
+.hero h1.long{font-size:clamp(24px,6.4vw,38px)}
+.hero .meta{font-size:15px;margin-top:6px;opacity:.95}
+.topbtns{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill.sos{background:#fff;color:#b5173f}
+.next{position:relative;margin:-38px auto 0;max-width:688px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:16px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;align-items:center;z-index:2}
+.next .ic{grid-row:span 3;width:52px;height:52px;border-radius:16px;background:var(--red2);color:var(--red);display:grid;place-items:center}
+.next .lab{font-size:13px;font-weight:700;color:var(--red)}
+.next .what{font-size:18px;font-weight:800;line-height:1.35}
+.next .when{font-size:14px;color:var(--sub)}
+.next .when b{color:var(--ink);font-size:16px}
+.next .acts{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.tile{display:grid;gap:2px;justify-items:start;text-align:left;background:var(--card);border:0;border-radius:18px;padding:14px;min-height:112px;box-shadow:var(--shadow);color:var(--ink);cursor:pointer;text-decoration:none}
+.tile .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
+.tile b{font-size:16px;line-height:1.3}
+.tile small{font-size:12.5px;color:var(--sub);line-height:1.35}
+.t-red .ic{background:var(--red2);color:var(--red)}.t-ind .ic{background:var(--ind2);color:var(--indigo)}.t-sun .ic{background:#fff3cc;color:#8a6200}.t-ok .ic{background:var(--ok2);color:var(--ok)}
+:root[data-theme=dark] .t-sun .ic{background:#3a3112;color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .t-sun .ic{background:#3a3112;color:var(--sun)}}
+.sec{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px}
+.sec h2{font-size:20px;font-weight:900}
+.sec a,.sec button.lnk{margin-left:auto;font-size:14px;font-weight:700;color:var(--red);text-decoration:none;background:none;border:0;cursor:pointer;min-height:40px}
+.prog{background:var(--card);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+
+/* ---- 共通の部品 ---- */
+.appbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:max(14px,env(safe-area-inset-top,0px)) 0 8px}
+.appbar h1{font-size:28px;font-weight:900}
+.appbar p{margin:2px 0 0;color:var(--sub);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none;scroll-snap-type:x proximity}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 15px;min-height:42px;font-size:15px;font-weight:700;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--bg);color:var(--ink);font-size:15px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn.pri{background:var(--red);color:#fff}
+:root[data-theme=dark] .btn.pri{color:#1b0710}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.pri{color:#1b0710}}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
+.card h3{font-size:17px;font-weight:800;margin-bottom:6px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px;line-height:1.5;white-space:nowrap}
+.b-ok{background:var(--ok2);color:var(--ok)}.b-no{background:var(--warn2);color:var(--warn)}.b-red{background:var(--red);color:#fff}
+.muted{color:var(--sub);font-size:14px}
+.foot{color:var(--sub);font-size:13px;margin:14px 2px}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---- 予定の並び ---- */
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:54px 34px minmax(0,1fr);gap:0 8px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .tm{font:700 16px "Outfit",sans-serif;padding-top:5px}
+.tl .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--bg);color:var(--sub)}
+.tl .ic.air{background:var(--red2);color:var(--red)}.tl .ic.train,.tl .ic.car{background:var(--ind2);color:var(--indigo)}.tl .ic.bus{background:var(--warn2);color:var(--warn)}
+.tl .x{padding-top:5px;line-height:1.5}
+.tl .x small{display:block;color:var(--sub);font-size:13.5px;margin-top:2px}
+.tl li.done{opacity:.45}
+.tl li.nowi .tm{color:var(--red)}
+
+/* ---- 日程 ---- */
+.strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.strip::-webkit-scrollbar{display:none}
+.dbtn{flex:none;scroll-snap-align:center;width:58px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:6px 0 7px;display:grid;justify-items:center;gap:0;cursor:pointer}
+.dbtn .w{font-size:12px;color:var(--sub);font-weight:700}
+.dbtn .d{font:800 19px "Outfit",sans-serif;line-height:1.2}
+.dbtn .c{font-size:11px;color:var(--sub);max-width:54px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dbtn[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.dbtn[aria-pressed=true] .w,.dbtn[aria-pressed=true] .c{color:#fff}
+.dbtn.today:not([aria-pressed=true]){border-color:var(--red)}
+.dbtn .dot{width:6px;height:6px;border-radius:50%;background:var(--warn);margin-top:2px}
+.dbtn .dot.no{visibility:hidden}
+.dayhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.dayhead .big{font:800 34px "Outfit",sans-serif;line-height:1}
+.dayhead .wk{color:var(--sub);font-weight:700}
+.dayt{font-size:21px;font-weight:900;margin:6px 0 4px;line-height:1.3}
+.stay{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px;margin-top:12px}
+.stay b{display:block}
+.pager{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:4px}
+.overview .row{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:8px;align-items:center;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;color:var(--ink);font-size:15px}
+.overview .row:first-child{border-top:0}
+.overview .row .num{font-weight:700}
+
+/* ---- 地図 ---- */
+.mapcard{background:linear-gradient(#cfe7f3,#b9dcec);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);max-width:560px}
+:root[data-theme=dark] .mapcard{background:linear-gradient(#16313f,#10242f)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mapcard{background:linear-gradient(#16313f,#10242f)}}
+.mapcard svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);margin:10px 2px}
+.legend i{display:inline-block;width:24px;height:0;border-top:3px solid;vertical-align:middle;margin-right:5px}
+
+/* ---- ご飯 ---- */
+.search{width:100%;font-size:16px;padding:0 14px 0 42px;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card) no-repeat 14px 50%/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");color:var(--ink)}
+.auto{display:flex;align-items:center;gap:10px;background:var(--ind2);color:var(--indigo);border-radius:14px;padding:10px 12px;margin:6px 0 8px;font-size:14px;font-weight:700}
+.auto button{margin-left:auto;border:0;background:none;color:inherit;font-weight:800;font-size:14px;min-height:36px;cursor:pointer;text-decoration:underline}
+.shop{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:var(--shadow)}
+.shop .top{display:flex;gap:8px;align-items:flex-start}
+.shop .n{font-size:17px;font-weight:800;line-height:1.35;flex:1}
+.stars{display:inline-flex;gap:2px;align-items:center;font-size:12px;color:var(--sub);white-space:nowrap;padding-top:4px}
+.stars i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.stars i.on{background:var(--red)}
+.shop .t{font-size:14.5px;margin-top:2px}
+.shop .p{display:inline-block;margin-top:6px;font:700 14px "Outfit","Noto Sans JP",sans-serif;color:var(--red);background:var(--red2);border-radius:8px;padding:2px 8px}
+.shop .a{font-size:13.5px;color:var(--sub);margin-top:6px}
+.note{font-size:12.5px;color:var(--sub);margin:4px 2px 12px;line-height:1.6}
+.hb{display:flex;gap:6px;flex:none}#hosp .ph,#trbl .ph{grid-template-columns:1fr;gap:8px}.hb .btn{padding-left:12px;padding-right:12px}
+
+.det{position:fixed;inset:0;z-index:40;background:var(--bg);display:none;flex-direction:column}
+.det.on{display:flex}
+.det .dbar{display:flex;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) 14px 10px;background:var(--card);border-bottom:1px solid var(--line)}
+.det .dbody{flex:1;overflow:auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.det h2{font-size:24px;font-weight:900;margin:2px 0 4px;line-height:1.25}
+.det .sub{color:var(--sub);font-size:14px}
+.det .dsec{background:var(--card);border-radius:16px;padding:14px 16px;margin-top:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.det .dsec h3{font-size:13px;color:var(--sub);font-weight:800;margin:0 0 8px;letter-spacing:.04em}
+.det .ph2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.det .ph2 a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:96px;border-radius:14px;background:linear-gradient(135deg,var(--red2),var(--ind2));color:var(--ink);font-weight:800;text-decoration:none;text-align:center;font-size:14px;padding:10px}
+.det .ph2 a .i{width:26px;height:26px}
+.det table{width:100%;border-collapse:collapse;font-size:14.5px}
+.det td{padding:7px 4px;border-top:1px solid var(--line)}
+.det tr:first-child td{border-top:0}
+.det tr.td td{font-weight:800;color:var(--red)}
+.det td.w{width:3.2em;font-weight:700}
+.det .dtags,#mword{display:flex;flex-wrap:wrap;gap:6px}#mword span{background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px}.auto[hidden]{display:none}
+.det .dtags span{background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700}
+.det .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.det .acts2 .btn{justify-content:center;color:var(--ink)}.det .acts2 .btn.pri{color:#fff}
+.det .dsay{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.det .dsay:first-of-type{border-top:0}
+.det .dsay b{display:block;font-size:16px}
+.shop .n{cursor:pointer}
+
+.tile.t-wide{grid-column:1/-1}
+.act{background:var(--card);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.act .n{font-size:17px;font-weight:900}
+.act .t{margin-top:4px}
+.act .meta{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:14px;margin-top:8px}
+.act .meta b{color:var(--sub);font-weight:700;font-size:13px}
+.act .m{font-size:13.5px;color:var(--sub);margin-top:6px}
+.act .acts{margin-top:10px}
+.act.closed{opacity:.6}
+.shop .hrs{display:flex;gap:6px;align-items:flex-start;font-size:13px;margin-top:6px;line-height:1.5}.shop .hrs .i{flex:none;margin-top:2px;width:15px;height:15px}.shop .hrs b{font-weight:700}.shop .hrs .off{color:var(--red);font-weight:700}
+.shop .m{font-size:14px;margin-top:4px;color:var(--ink)}.shop .fe{font-size:13.5px;margin-top:6px}.shop .fe b{color:var(--ok);margin-right:2px}.ph-note{font-size:11.5px;color:var(--sub);margin-top:6px}.shop .od{font-size:13.5px;margin-top:6px;padding:6px 9px;border-radius:8px;background:var(--ind2)}.shop .od b{color:var(--indigo)}.pic{margin:-14px -16px 12px;position:relative;overflow:hidden;border-radius:18px 18px 0 0;background:var(--line)}.act .pic{border-radius:16px 16px 0 0}.pic img{display:block;width:100%;aspect-ratio:16/9;max-height:230px;object-fit:cover}.pic figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 5px;font-size:11.5px;line-height:1.35;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}.pic figcaption span{display:block;opacity:.8;font-size:10px}.det .pic,.cpic{margin:0 0 12px!important;border-radius:14px!important}.ph.mrow{grid-template-columns:64px minmax(0,1fr) auto}.mth{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--line);display:block}.mthb{padding:0;border:0;background:none;cursor:zoom-in}#zoom{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.88);display:grid;place-items:center;align-content:center;gap:10px;padding:16px}#zoom[hidden]{display:none}#zoomi{max-width:100%;max-height:75vh;border-radius:12px}#zoomc{color:#ddd;font-size:12px;margin:0;text-align:center}#zoomx{position:absolute;top:14px;right:14px}.tipl{margin:4px 0 0;padding-left:1.1em}.tipl li{margin:6px 0;font-size:14px}
+.empty{color:var(--sub);padding:24px 4px;text-align:center}
+
+/* ---- 便利 ---- */
+.calls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.call{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);text-decoration:none;display:grid;gap:2px}
+.call span{font-size:13px;color:var(--sub)}
+.call b{font:800 24px "Outfit",sans-serif;color:var(--red);line-height:1.15}
+.call.w{grid-column:1/-1}
+.call.w b{font-size:20px}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.ph:first-child{border-top:0}
+.ph .es{font-weight:800;font-size:16px}
+.ph .ja{font-size:13.5px;color:var(--sub)}
+.calc{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
+.calc input,.calc select{font:600 18px "Outfit","Noto Sans JP",sans-serif;min-height:52px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.yen{font:800 40px "Outfit",sans-serif;line-height:1.1;margin-top:12px}
+.yen small{display:block;font:400 13px "Noto Sans JP",sans-serif;color:var(--sub);margin-top:4px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.presets .chip{min-height:38px;font-size:14px}
+ul.pl{margin:0;padding:0;list-style:none}
+ul.pl li{padding:10px 0;border-top:1px solid var(--line);line-height:1.55}
+ul.pl li:first-child{border-top:0}
+ul.pl li b{color:var(--ink)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-child{border-top:0}
+.chk input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--red)}
+.chk.done span{text-decoration:line-through;color:var(--sub)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--sub);font-weight:700}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:4.5em}.stack td::before{content:attr(data-l);float:inline-start;width:4em;margin-inline-start:-4.5em;color:var(--sub);font-size:12.5px}}
+
+/* ---- 下のタブ ---- */
+nav.tab{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tab a{display:grid;justify-items:center;align-content:center;gap:2px;min-height:62px;text-decoration:none;color:var(--sub);font-size:12px;font-weight:700}
+nav.tab a svg{width:25px;height:25px}
+nav.tab a[aria-current=page]{color:var(--red)}
+nav.tab a[aria-current=page] svg{stroke-width:2.4}
+@media(min-width:760px){nav.tab{max-width:720px;margin:0 auto;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}}
+
+/* ---- 見せる画面 ---- */
+.show{position:fixed;inset:0;z-index:50;background:#fff;color:#111;display:none;flex-direction:column;justify-content:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom,0px));text-align:center}
+.show.on{display:flex}
+.show .es{font-size:clamp(34px,10vw,64px);font-weight:900;line-height:1.2;word-break:normal;overflow-wrap:anywhere}
+.show .ja{font-size:17px;color:#555;margin-top:16px}
+.show .x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:14px;min-height:48px;min-width:48px;border-radius:999px;border:0;background:#eee;color:#111;font-size:16px;font-weight:800;padding:0 16px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+.toast.on{opacity:1}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-air" viewBox="0 0 24 24"><path d="M2.5 13.5 21 7.5c.9-.3 1.4.9.6 1.4L15 13l-2 7-2.2.7.4-6.1-4.6 1.6-1.6 2.3-1.6.5.3-3-2.8-1.7z"/></symbol>
+ <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></symbol>
+ <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M7 21v-3M17 21v-3"/><circle cx="8" cy="14.5" r=".6"/><circle cx="16" cy="14.5" r=".6"/></symbol>
+ <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3zM5 11h14"/></symbol>
+ <symbol id="i-ruin" viewBox="0 0 24 24"><path d="M3 20h18M6 20v-6M18 20v-6M4 14l8-8 8 8M10 20v-4h4v4"/></symbol>
+ <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+ <symbol id="i-walk" viewBox="0 0 24 24"><circle cx="13" cy="4.5" r="1.6"/><path d="m9 21 2.5-6.5L14 17v4M8 11l3-3 3 2 3 1M11.5 14.5 12 9"/></symbol>
+ <symbol id="i-food" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 3c-2 1-3 4-3 7h3v11"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+ <symbol id="i-sos" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="M12 9v4M12 16h.01"/></symbol>
+ <symbol id="i-yen" viewBox="0 0 24 24"><path d="m7 4 5 7 5-7M12 11v9M8 13h8M8 16.5h8"/></symbol>
+ <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+ <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></symbol>
+ <symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2.5"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></symbol>
+ <symbol id="i-chk" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+</svg>
+
+<!-- ホーム -->
+<section class="v" id="home" aria-label="ホーム">
+ <div class="hero">
+  <svg class="scene" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27347f"/><stop offset=".62" stop-color="#c64a6f"/><stop offset="1" stop-color="#f5a35c"/></linearGradient>
+    <linearGradient id="salt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e88a73"/><stop offset="1" stop-color="#3a3f8f"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd76a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect width="400" height="300" fill="url(#sky)"/>
+   <circle cx="292" cy="150" r="70" fill="url(#glow)"/>
+   <circle cx="292" cy="152" r="26" fill="#ffd24d"/>
+   <path d="M0 175 L48 128 L80 150 L128 98 L168 140 L210 112 L250 150 L300 120 L345 146 L400 116 V200 H0Z" fill="#8f4a87" opacity=".75"/>
+   <path d="M128 98 L118 112 L128 108 L138 113Z M300 120 L292 130 L300 127 L309 131Z" fill="#fde8f0" opacity=".9"/>
+   <path d="M0 196 L60 150 L104 176 L150 136 L196 170 L246 140 L300 172 L352 150 L400 166 V214 H0Z" fill="#5a2f74"/>
+   <path d="M150 136 L141 148 L151 145 L160 150Z M246 140 L238 151 L247 148 L255 152Z" fill="#f7d2e2"/>
+   <rect y="206" width="400" height="94" fill="url(#salt)"/>
+   <path d="M0 206 L60 238 L104 222 L150 248 L196 226 L246 246 L300 226 L352 240 L400 230 V206Z" fill="#5a2f74" opacity=".35"/>
+   <ellipse cx="292" cy="246" rx="18" ry="5" fill="#ffd24d" opacity=".55"/>
+   <path d="M0 206 H400" stroke="#ffd9b0" stroke-opacity=".45"/>
+   <rect y="240" width="400" height="60" fill="#14123a" opacity=".55"/>
+  </svg>
+  <div class="topbtns"><button class="pill sos" type="button" data-jump="sos"><svg class="i"><use href="#i-sos"/></svg>緊急</button></div>
+  <div class="txt"><div class="kick" id="h-kick"></div><h1 id="h-title"></h1><div class="meta" id="h-meta"></div></div>
+ </div>
+ <div class="wrap">
+  <div class="next" id="next"></div>
+  <div class="tiles" id="tiles"></div>
+  <div id="home-extra"></div>
+ </div>
+</section>
+
+<!-- 日程 -->
+<section class="v" id="schedule" aria-label="日程">
+ <div class="wrap">
+  <div class="appbar"><h1>日程</h1>
+   <div class="strip" id="strip" role="group" aria-label="日にちを選ぶ"></div></div>
+  <div class="card" id="dayv"></div>
+  <div class="pager"><button class="btn" type="button" id="prev">‹ 前の日</button><button class="btn" type="button" id="nxt">次の日 ›</button></div>
+  <div class="dsec"><h2>全部の日</h2></div>
+  <div class="card overview" id="ov"></div>
+  <p class="foot">時刻は現地時間です。オレンジの点は、予約がまだ・確認が取れていないものがある日です。</p>
+ </div>
+</section>
+
+<!-- 地図 -->
+<section class="v" id="map" aria-label="地図">
+ <div class="wrap">
+  <div class="appbar"><h1>地図</h1><p>町を押すと、その町の予定・宿・ご飯が出ます</p></div>
+  <div class="mapcard"><svg id="mapsvg" role="img" aria-label="旅のルートの地図"></svg></div>
+  <div class="legend"><span><i style="border-color:var(--red);border-top-style:dashed"></i>飛行機</span><span><i style="border-color:var(--indigo)"></i>列車・車</span><span><i style="border-color:var(--warn);border-top-style:dotted"></i>夜行バス</span></div>
+  <div class="card" id="citypanel"></div>
+  <div class="dsec"><h2>クスコ周辺</h2></div>
+  <div class="mapcard"><svg id="mapsvg2" role="img" aria-label="クスコ周辺の拡大図"></svg></div>
+  <p class="foot">町の位置は実際の緯度・経度に合わせて置いています。国境や道は描いていないので、道を調べるときは「Googleマップで開く」を使ってください。</p>
+ </div>
+</section>
+
+<!-- ご飯 -->
+<section class="v" id="food" aria-label="ご飯">
+ <div class="wrap">
+  <div class="appbar"><h1>ご飯</h1>
+   <input class="search" id="q" type="search" placeholder="店の名前や料理で探す（例：セビーチェ）" aria-label="店を探す" autocomplete="off">
+  </div>
+  <div class="auto" id="auto" hidden></div>
+  <div class="chips" id="fcity" role="group" aria-label="町"></div>
+  <div class="chips" id="fscene" role="group" aria-label="場面"></div>
+  <div id="shops"></div>
+  <p class="foot">赤い点の数は、その店を勧めていたサイトの数（最大5で表示）です。新聞・雑誌の賞、地元の人のおすすめ、口コミサイト、旅行ガイドを比べました。営業時間はサイトによって違う店もあるので、行く前にGoogleマップで確かめてください。1ソル≒46.66円、1Bs≒13.3円、1ドル≒160円。</p>
+ </div>
+</section>
+
+<!-- あそび -->
+<section class="v" id="play" aria-label="あそび">
+ <div class="wrap">
+  <div class="appbar"><h1>あそび・スキマ時間</h1></div>
+  <div class="auto" id="pauto" hidden></div>
+  <div class="chips" id="pcity" role="group" aria-label="町"></div>
+  <div class="chips" id="ptag" role="group" aria-label="種類"></div>
+  <div id="acts"></div>
+  <p class="foot">料金・時間は旅行サイトや公式サイトの情報（2026年に確認）です。変わることがあるので、行く前に確かめてください。1ソル≒46.66円、1Bs≒13.3円、1ドル≒160円。</p>
+ </div>
+</section>
+
+<!-- 便利 -->
+<section class="v" id="info" aria-label="便利">
+ <div class="wrap">
+  <div class="appbar"><h1>便利</h1>
+   <div class="chips" role="group" aria-label="項目に移動">
+    <button class="chip" type="button" data-jump="trouble">困った時</button><button class="chip" type="button" data-jump="sos">緊急</button><button class="chip" type="button" data-jump="talk">見せる言葉</button><button class="chip" type="button" data-jump="menu">メニュー</button><button class="chip" type="button" data-jump="yen">円に換算</button><button class="chip" type="button" data-jump="care">注意</button><button class="chip" type="button" data-jump="tips">お金・電源</button><button class="chip" type="button" data-jump="wx">天気</button><button class="chip" type="button" data-jump="bag">持ち物</button>
+   </div></div>
+
+  <div class="dsec" id="trouble"><h2>困った時</h2></div>
+  <div class="card" style="padding-top:4px"><div id="trbl"></div></div>
+
+  <div class="dsec" id="sos"><h2>緊急の電話</h2></div>
+  <div class="calls" id="calls"></div>
+  <p class="foot">ボタンで電話できない端末もあるので、番号を見てかけてください。</p>
+  <div class="card"><h3>24時間の救急がある病院</h3>
+   <div id="hosp"></div>
+   <p class="foot" style="margin-bottom:0">病院名と番号は外務省「世界の医療事情」より。Googleマップで番号が違っていたものは、その番号も並べています（2026年12月に確認）。</p></div>
+
+  <div class="dsec" id="talk"><h2>見せる言葉</h2></div>
+  <div class="card"><p class="muted" style="margin-top:0">押すと大きく表示されます。店員さんやタクシーの運転手さんに見せてください。</p><div id="phrases"></div></div>
+
+
+  <div class="dsec" id="menu"><h2>メニューの読み方・頼み方</h2></div>
+  <div class="card"><div class="chips" id="mtab" role="group" aria-label="国" style="margin:0 0 4px"></div><div id="mlist"></div>
+  <h3 style="margin:16px 0 4px;font-size:15px">メニューによく出る言葉</h3><div class="dtags" id="mword"></div>
+  <h3 style="margin:16px 0 4px;font-size:15px">頼むときのコツ（出どころつき）</h3><ul class="tipl" id="mtips"></ul></div>
+
+  <div class="dsec" id="yen"><h2>円に換算</h2></div>
+  <div class="card">
+   <div class="calc">
+    <input id="amt" type="number" inputmode="decimal" min="0" step="any" value="20" aria-label="金額">
+    <select id="cur" aria-label="通貨"><option value="sol">ソル</option><option value="bs">Bs</option><option value="usd">ドル</option></select>
+   </div>
+   <div class="yen num" id="yenout"></div>
+   <div class="presets" id="presets"></div>
+  </div>
+
+  <div class="dsec" id="care"><h2>気をつけること</h2></div>
+  <div class="card"><h3>よくある手口</h3><ul class="pl" id="risks"></ul></div>
+  <div class="card"><h3>体調</h3><ul class="pl" id="health"></ul></div>
+
+  <div class="dsec" id="tips"><h2>お金・通信・電源</h2></div>
+  <div class="card"><ul class="pl" id="tipsl"></ul></div>
+
+  <div class="dsec" id="wx"><h2>2月の天気</h2></div>
+  <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>場所</th><th>最高</th><th>最低</th><th>服装</th></tr></thead><tbody id="wxt"></tbody></table></div></div>
+
+  <div class="dsec" id="bag"><h2>出発前・持ち物</h2><span class="muted" id="bagn"></span></div>
+  <div class="card"><div id="checks"></div></div>
+  <p class="foot">チェックはこのスマホの中だけに残ります（ほかの人には見えません）。</p>
+ </div>
+</section>
+
+<nav class="tab" aria-label="メニュー">
+ <a href="#home" data-v="home"><svg class="i"><use href="#i-home"/></svg>ホーム</a>
+ <a href="#schedule" data-v="schedule"><svg class="i"><use href="#i-cal"/></svg>日程</a>
+ <a href="#map" data-v="map"><svg class="i"><use href="#i-map"/></svg>地図</a>
+ <a href="#food" data-v="food"><svg class="i"><use href="#i-food"/></svg>ご飯</a>
+ <a href="#play" data-v="play"><svg class="i"><use href="#i-walk"/></svg>あそび</a>
+ <a href="#info" data-v="info"><svg class="i"><use href="#i-sos"/></svg>便利</a>
+</nav>
+<div class="det" id="det" role="dialog" aria-modal="true" aria-label="お店のくわしい情報"><div class="dbar"><button class="btn" type="button" id="detx">← 戻る</button></div><div class="dbody" id="detb"></div></div>
+<div class="show" id="show" role="dialog" aria-modal="true" aria-label="見せる画面"><button class="x" type="button" id="showx">閉じる</button><div class="es" id="show-es"></div><div class="ja" id="show-ja"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const gmap=(q,pid)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+(pid?'&query_place_id='+pid:'');
+const ic=(n,c)=>'<svg class="i'+(c?' '+c:'')+'"><use href="#i-'+n+'"/></svg>';
+const WD='日月火水木金土';
+
+/* ---------- 町 ---------- */
+const CITY={
+ tokyo:{n:'東京'},transit:{n:'移動中'},bus:{n:'夜行バス'},
+ lima:{es:'Lima',n:'リマ',lat:-12.12,lon:-77.03,alt:'海沿い',dx:-12,dy:5,anc:'end',cc:'Peru'},
+ iquitos:{es:'Iquitos',n:'イキトス',lat:-3.75,lon:-73.25,alt:'アマゾン（低地）',dx:12,dy:5,anc:'start',cc:'Peru'},
+ cusco:{es:'Cusco',sh:'クスコ',n:'クスコ',lat:-13.53,lon:-71.97,alt:'標高 約3,400m',dx:12,dy:16,anc:'start',main:'クスコ周辺',cc:'Peru',bx:0,by:28,ba:'middle'},
+ ollanta:{es:'Ollantaytambo',n:'オリャンタイタンボ',lat:-13.26,lon:-72.26,alt:'',hide:1,cc:'Peru',bx:0,by:28,ba:'middle'},
+ aguas:{es:'Aguas Calientes, Machu Picchu Pueblo',sh:'マチュ村',n:'アグアスカリエンテス',lat:-13.15,lon:-72.53,alt:'マチュピチュの麓',hide:1,cc:'Peru',bx:-4,by:-14,ba:'start',big:'アグアスカリエンテス（マチュピチュ）'},
+ lapaz:{es:'La Paz',n:'ラパス',lat:-16.50,lon:-68.15,alt:'空港は標高 約4,070m',dx:12,dy:5,anc:'start',cc:'Bolivia'},
+ uyuni:{es:'Uyuni',n:'ウユニ',lat:-20.46,lon:-66.83,alt:'標高 約3,650m',dx:12,dy:5,anc:'start',cc:'Bolivia'},
+ scz:{es:'Santa Cruz de la Sierra',n:'サンタクルス（乗り継ぎ）',lat:-17.78,lon:-63.18,alt:'',dx:8,dy:26,anc:'end',main:'サンタクルス',cc:'Bolivia'}
+};
+
+const FC=['all','lima','iquitos','ollanta','aguas','cusco','lapaz','uyuni'];
+/* ---------- 日程 ---------- */
+/* k:種類 air/train/bus/car/ruin/walk/bed/info/food  tm:時刻 x:内容 s:補足 */
+const DAYS=[
+ {d:'2027-02-15',c:'lima',t:'リマに着く',items:[{k:'car',x:'空港 → ミラフローレス',s:'Airport Express Lima か、アプリで呼ぶUber・Cabify。声をかけてくるタクシーには乗らない'}],stay:'Hotel Antigua Miraflores',q:'Hotel Antigua Miraflores Lima'},
+ {d:'2027-02-16',c0:'lima',c:'iquitos',t:'リマ → イキトス',items:[{k:'air',tm:'13:40',at:'iquitos',x:'リマ発 LATAM → イキトス',e:'15:30',s:'15:30着。機内持ち込みのみ'}],stay:'Victoria Regia Hotel',q:'Victoria Regia Hotel Iquitos'},
+ {d:'2027-02-17',c:'iquitos',t:'アマゾン',no:1,items:[{k:'walk',x:'アマゾンのツアー（2/17〜18）',s:'ツアーの中身はまだここに入っていません',nc:1},{k:'info',x:'虫よけ・長袖',s:'黄熱とデング熱の地域'}]},
+ {d:'2027-02-18',c0:'iquitos',c:'iquitos',t:'イキトス → リマ',items:[{k:'air',tm:'22:35',at:'lima',x:'イキトス発 LATAM → リマ',s:'0:25着（日付が変わる）'}],stay:'Sleepover（リマ空港の中のカプセルホテル）',q:'Sleepover Lima Airport'},
+ {d:'2027-02-19',c0:'lima',c:'aguas',t:'リマ → マチュピチュ村',items:[{k:'air',tm:'8:50',at:'cusco',x:'リマ発 LATAM LA2007 → クスコ',s:'10:15着'},{k:'car',tm:'10:15',at:'ollanta',x:'クスコ空港 → オリャンタイタンボ駅',s:'Suntransfers の専用ミニバン（6人）'},{k:'food',x:'お昼はオリャンタイタンボで',s:'駅の中のCafé Mayu、広場のChunchoなど'},{k:'train',tm:'15:37',at:'aguas',x:'PeruRail オリャンタイタンボ発 → アグアスカリエンテス',s:'荷物の大きさに制限あり'}],stay:'Gringo Bill\'s Boutique Hotel',q:'Gringo Bills Hotel Aguas Calientes'},
+ {d:'2027-02-20',c:'aguas',t:'マチュピチュ村',items:[{k:'info',x:'遺跡へのバスの切符を買う',s:'午後がいちばん空いている。パスポートと入場券が必要。往復$24（約3,840円）'},{k:'bed',tm:'21:00',x:'ホテルに朝ごはんを頼む',s:'「明日の朝は早く、お弁当にしてほしい」'}],stay:'Gringo Bill\'s Boutique Hotel',q:'Gringo Bills Hotel Aguas Calientes'},
+ {d:'2027-02-21',c0:'aguas',c:'cusco',t:'マチュピチュ → クスコ',items:[{k:'bus',tm:'5:30',x:'遺跡行きのバスに並ぶ',s:'朝5時台から行列が長い。最初のバスは5:30ごろ'},{k:'ruin',tm:'7:00',x:'マチュピチュ入場',s:'Circuito 2・ルート2-A。パスポートが必要'},{k:'train',tm:'13:37',at:'cusco',x:'PeruRail アグアスカリエンテス発 → クスコ',s:'ワンチャック駅 17:30着'}],stay:'Airbnb（クスコ歴史地区の家）',q:'Centro Histórico, Cusco, Peru'},
+ {d:'2027-02-22',c0:'cusco',c:'lapaz',t:'クスコ → ラパス',items:[{k:'air',tm:'12:30',at:'lapaz',x:'クスコ発 アビアンカ AV105 → ラパス',s:'14:45着。機内持ち込みのみ'},{k:'info',tm:'14:45',x:'入国スタンプを確認',s:'押されていないとホテルに泊まれないことがある'},{k:'bed',x:'着いた日は無理をしない',s:'ラパス空港は標高 約4,070m'}],stay:'Illampu Art Boutique Hotel',q:'Illampu Art Boutique Hotel La Paz'},
+ {d:'2027-02-23',c:'lapaz',t:'ラパス → 夜行バス',no:1,items:[{k:'walk',x:'ラパス観光',s:'テレフェリコ、市場。サルテーニャは午前中に'},{k:'food',tm:'18:30',x:'中心部で早めに夕食',s:'バスターミナルの周りは治安が悪いので、食べてから向かう'},{k:'info',x:'バスの前にストライキ・道路封鎖のニュースを確認',s:'ラパス〜オルーロの道を通る'},{k:'bus',tm:'21:15',at:'bus',x:'夜行バス ラパス → ウユニ',s:'6:15着。Trans Titicacaの予定（友達が予約、確認がまだ）',nc:1}],stay:'夜行バスの中'},
+ {d:'2027-02-24',c:'uyuni',t:'ウユニ',no:1,items:[{k:'food',tm:'6:15',x:'ウユニに着いて朝ごはん',s:'朝早くから開いている Breakfast Nonis'},{k:'walk',x:'ほだかのツアー',s:'確認がまだ',nc:1}],stay:'Hotel REY DAVID',q:'Hotel Rey David Uyuni'},
+ {d:'2027-02-25',c:'uyuni',t:'ウユニ（予備日）',items:[{k:'info',x:'予備日',s:'天気やストでツアーが流れたときのため'}],stay:'Hotel REY DAVID',q:'Hotel Rey David Uyuni'},
+ {d:'2027-02-26',c:'uyuni',t:'ウユニ → 夜行バス',no:1,items:[{k:'walk',x:'列車の墓場',s:'町から歩いて30分ほど'},{k:'info',x:'バスの前にストライキ・道路封鎖のニュースを確認',s:'ラパス〜オルーロの道を通る'},{k:'bus',x:'夜行バス ウユニ → ラパス',s:'Todo Turismo（予約がまだ。時刻も未定）',nc:1}],stay:'夜行バスの中'},
+ {d:'2027-02-27',c0:'lapaz',c:'lima',t:'ラパス → リマ',items:[{k:'bag',until:'11:00',x:'夜行バスでラパスに着く',s:'この日はラパスに宿がないので、飛行機まで荷物を持って動く'},{k:'air',tm:'15:40',at:'lima',x:'ラパス発 ボリビア航空 → サンタクルス乗り継ぎ → リマ',s:'21:30着。預け荷物1個込み'},{k:'food',tm:'22:00',x:'バランコで夜ご飯',s:'深夜まで開いているアンティクーチョの屋台がある'}],stay:'Del Pilar Miraflores Hotel',q:'Del Pilar Miraflores Hotel Lima'},
+ {d:'2027-02-28',c:'lima',t:'リマ → NY → 羽田',items:[{k:'food',x:'空港のフードホールで最後のご飯',s:'La Lucha、Pardos Chickenなど'},{k:'air',x:'リマ → ニューヨーク JFK → 羽田',s:'羽田 3/2着'}]},
+ {d:'2027-03-01',to:'2',c:'transit',t:'帰りの飛行機',items:[{k:'air',x:'ニューヨーク JFK → 羽田',s:'羽田 3/2着。精算を忘れずに'}]}
+];
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const k8=dt=>dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+const tk=k8(today);
+const START=pd('2027-02-15'),END=pd('2027-03-02');
+const phase=today<START?'before':today>END?'after':'during';
+let cur=-1;DAYS.forEach((x,i)=>{if(x.d<=tk)cur=i});
+const md=s=>{const d=pd(s);return (d.getMonth()+1)+'/'+d.getDate()};
+const dayLabel=x=>md(x.d)+(x.to?'〜'+x.to:'');
+const at=(d,tm)=>{const [h,m]=tm.split(':').map(Number);const t=pd(d);t.setHours(h,m,0,0);return t};
+/* 予定を時刻順に並べた一覧 */
+const EVENTS=[];DAYS.forEach((x,i)=>x.items.forEach(it=>{if(it.tm)EVENTS.push({di:i,it,t:at(x.d,it.tm)})}));
+/* 今いる町：移動日は、最初の飛行機・列車に乗るまでは出発地 */
+function cityNow(){if(phase!=='during')return '';const x=DAYS[cur];if(x.d!==tk)return x.c;
+  let c=null;x.items.forEach(it=>{if(it.tm&&it.at&&at(x.d,it.tm)<=now)c=it.at});
+  if(c)return c==='bus'?'':c;return x.c0||x.c}
+const inTrip=c=>!!(c&&CITY[c]&&CITY[c].lat&&FC.includes(c));
+const dur=(ms,t)=>{const m=Math.round(ms/6e4);if(m<60)return m+'分';const h=Math.floor(m/60);if(h<48)return h+'時間'+(m%60?(m%60)+'分':'');const d0=new Date(t.getFullYear(),t.getMonth(),t.getDate());return Math.round((d0-today)/864e5)+'日'};
+
+/* ---------- ホーム ---------- */
+function renderHome(){
+  let kick,title,meta;
+  if(phase==='before'){const n=Math.round((START-today)/864e5);kick='リマまで';title='あと'+n+'日';meta='2/15（月）からペルー・ボリビア'}
+  else if(phase==='after'){kick='旅行';title='おつかれさま！';meta='立て替えたお金の精算を忘れずに'}
+  else{const x=DAYS[cur];const n=Math.round((today-START)/864e5)+1;kick='旅の'+n+'日目　'+md(tk)+'（'+WD[today.getDay()]+'）';title=x.t;meta=x.stay?'今夜：'+x.stay:''}
+  $('h-kick').textContent=kick;$('h-title').textContent=title;$('h-title').classList.toggle('long',title.length>11);$('h-meta').textContent=meta;
+  /* 次の予定 */
+  let nx=EVENTS.find(e=>e.t>now);
+  /* 時刻のない予定：今日まだ残っているものを先に出す */
+  if(phase==='during'){const x=DAYS[cur];let li=-1;x.items.forEach((it,j)=>{if(it.tm&&at(x.d,it.tm)<=now)li=j});
+    const nj=nx&&nx.di===cur?x.items.indexOf(nx.it):99;const late=now.getHours()>=17;
+    const rest=x.items.filter((it,j)=>j>li&&j<nj&&!it.tm&&!(it.until&&at(x.d,it.until)<=now));
+    const tr=rest.find(it=>/air|train|bus/.test(it.k));
+    const far=!nx||nx.t-now>3*36e5;
+    let u=tr&&(late||far)?tr:(far&&!late?rest[0]:null),ud=cur,lab='今日の予定';
+    /* 夜で今日の残りがなければ、明日の最初の予定（時刻なし）を出す */
+    if(!u&&late&&DAYS[cur+1]&&(!nx||nx.di>cur)){const y=DAYS[cur+1];const f=y.items[0];if(!f.tm||!nx||nx.di>cur+1||y.items.indexOf(nx.it)>0){u=f;ud=cur+1;lab='明日の予定　'+dayLabel(y)+'（'+WD[pd(y.d).getDay()]+'）'}}
+    if(u){const y=DAYS[ud];$('next').innerHTML='<div class="ic">'+ic(u.k)+'</div><div class="lab">'+esc(lab)+'</div><div class="what">'+esc(u.x)+'</div><div class="when">'+(u.tm?'<b class="num">'+esc(u.tm)+'</b>　':'')+esc(u.s||'')+'</div><div class="acts"><button class="btn pri" type="button" data-day="'+ud+'">'+ic('cal')+(ud===cur?'今日を見る':'明日を見る')+'</button>'+(y.q?'<a class="btn" href="'+gmap(y.q)+'" target="_blank" rel="noopener">'+ic('pin')+'宿の地図</a>':'')+'</div>';renderTiles();renderLower();return}
+    if(nx&&nx.di>cur+1)nx=null}
+  if(nx){const x=DAYS[nx.di];
+    $('next').innerHTML='<div class="ic">'+ic(nx.it.k)+'</div><div class="lab">次の予定　あと'+esc(dur(nx.t-now,nx.t))+'</div><div class="what">'+esc(nx.it.x)+'</div><div class="when"><b class="num">'+esc(nx.it.tm)+'</b>　'+esc(dayLabel(x))+'（'+WD[pd(x.d).getDay()]+'）'+(nx.it.s?'　'+esc(nx.it.s):'')+'</div><div class="acts"><button class="btn pri" type="button" data-day="'+nx.di+'">'+ic('cal')+'この日を見る</button>'+(x.q?'<a class="btn" href="'+gmap(x.q)+'" target="_blank" rel="noopener">'+ic('pin')+'宿の地図</a>':'')+'</div>';
+  }else{const ni=phase==='during'?cur+1:-1,y=DAYS[ni];
+    $('next').innerHTML=y?'<div class="ic">'+ic(y.items[0].k)+'</div><div class="lab">次の予定　'+esc(dayLabel(y))+'（'+WD[pd(y.d).getDay()]+'）</div><div class="what">'+esc(y.items[0].x)+'</div><div class="when">'+esc(y.items[0].s||'')+'　時刻はまだ入っていません</div><div class="acts"><button class="btn pri" type="button" data-day="'+ni+'">'+ic('cal')+'この日を見る</button></div>'
+    :'<div class="ic">'+ic('chk')+'</div><div class="lab">予定</div><div class="what">残りの予定はありません</div><div class="when">おつかれさまでした</div>'}
+  renderTiles();renderLower();
+}
+function renderTiles(){
+  const cn0=cityNow(),cn=CITY[cn0]&&CITY[cn0].lat?CITY[cn0].n:'リマ';
+  const stayNow=phase==='during'?DAYS[cur].stay:'';
+  $('tiles').innerHTML=[
+   inTrip(cn0)?['red','food','今のご飯',cn+'・'+SCN[autoScene(cn0)],'data-food="now"']:['red','food','ご飯を探す','町ごとに'+SHOPS.length+'軒','data-food="all"'],
+   ['ind','bed','宿を見せる',stayNow&&!/バス/.test(stayNow)?'タクシーで見せる':'宿の名前を大きく','data-stay="1"'],
+   ['ok t-wide','walk',inTrip(cn0)&&phase==='during'?'スキマ時間・あそび':'あそび',inTrip(cn0)&&phase==='during'?gapLabel():'町ごとに'+ACTS.length+'件','data-play="now"'],['sun','talk','見せる言葉','いくら？トイレは？','data-jump="talk"'],
+   ['ok','yen','円に換算','ソル・Bs・ドル','data-jump="yen"'],['red','sos','困った時','お腹・お金・盗難・雨…','data-jump="trouble"']
+  ].map(([c,i,b,s,a])=>'<button class="tile t-'+c+'" type="button" '+a+'><span class="ic">'+ic(i)+'</span><b>'+esc(b)+'</b><small>'+esc(s)+'</small></button>').join('');
+}
+function renderLower(){
+  let h='';
+  if(phase==='during'){const x=DAYS[cur];h+='<div class="dsec"><h2>今日の予定</h2><button class="lnk" type="button" data-day="'+cur+'">くわしく</button></div><div class="card">'+tl(x,true)+stayBox(x)+'</div>';
+    if(DAYS[cur+1]){const y=DAYS[cur+1];h+='<div class="dsec"><h2>明日　'+esc(dayLabel(y))+'</h2><button class="lnk" type="button" data-day="'+(cur+1)+'">くわしく</button></div><div class="card"><div class="dayt" style="margin-top:0">'+esc(y.t)+'</div>'+tl(y,false)+'</div>'}}
+  else if(phase==='before'){const n=CHECKS.filter((c,i)=>done[i]).length;h+='<div class="dsec"><h2>出発前の準備</h2><button class="lnk" type="button" data-jump="bag">チェックする</button></div><div class="prog"><b class="num">'+n+' / '+CHECKS.length+'</b>　<span class="muted">終わったもの</span><div class="bar"><i style="width:'+Math.round(n/CHECKS.length*100)+'%"></i></div><div class="muted">まだ：'+esc(CHECKS.filter((c,i)=>!done[i]).slice(0,3).map(c=>c.replace(/（.*/,'')).join('、'))+(CHECKS.length-n>3?' ほか':'')+'</div></div>';
+    h+='<div class="dsec"><h2>旅のながれ</h2><a href="#schedule">日程へ</a></div><div class="card overview">'+overview(true)+'</div>'}
+  $('home-extra').innerHTML=h;
+}
+function tl(x,live){return '<ul class="tl">'+x.items.map(it=>{let c='';if(live&&it.tm){const t=at(x.d,it.tm);if(t<now)c='done'}return '<li class="'+c+'"><span class="tm">'+esc(it.tm||'')+'</span><span class="ic '+it.k+'">'+ic(it.k)+'</span><span class="x">'+esc(it.x)+(it.nc?' <span class="badge b-no">未確定</span>':'')+(it.s?'<small>'+esc(it.s)+'</small>':'')+'</span></li>'}).join('')+'</ul>'}
+function stayBox(x){return x.stay?'<div class="stay">'+ic('bed')+'<span style="flex:1"><span class="muted">泊まり</span><b>'+esc(x.stay)+'</b></span>'+(x.q?'<a class="btn" href="'+gmap(x.q)+'" target="_blank" rel="noopener">地図</a>':'')+'</div>':''}
+function overview(short){return DAYS.map((x,i)=>{const d=pd(x.d);return '<button class="row" type="button" data-day="'+i+'"><span class="num">'+esc(dayLabel(x))+' <span class="muted">'+WD[d.getDay()]+'</span></span><span>'+esc(x.t)+'</span>'+(x.no?'<span class="badge b-no">未確定</span>':(i===cur&&phase==='during'?'<span class="badge b-red">今日</span>':'<span></span>'))+'</button>'}).join('')}
+
+/* ---------- 日程 ---------- */
+let sel=phase==='during'?cur:0;
+function renderStrip(){
+  $('strip').innerHTML=DAYS.map((x,i)=>{const d=pd(x.d);return '<button class="dbtn'+(i===cur&&phase==='during'?' today':'')+'" type="button" data-sel="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+esc(dayLabel(x)+' '+x.t)+'"><span class="w">'+WD[d.getDay()]+'</span><span class="d">'+esc(d.getDate())+'</span><span class="c">'+esc(CITY[x.c].sh||CITY[x.c].n)+'</span><span class="dot'+(x.no?'':' no')+'"></span></button>'}).join('');
+  const b=$('strip').children[sel];if(b)$('strip').scrollLeft=b.offsetLeft-$('strip').clientWidth/2+b.clientWidth/2;
+}
+function renderDay(){
+  const x=DAYS[sel],d=pd(x.d);
+  $('dayv').innerHTML='<div class="dayhead"><span class="big">'+esc(dayLabel(x))+'</span><span class="wk">'+WD[d.getDay()]+'曜日</span>'+(i=>i===cur&&phase==='during'?'<span class="badge b-red">今日</span>':'')(sel)+(x.no?'<span class="badge b-no">未確定あり</span>':'<span class="badge b-ok">確定</span>')+'</div><div class="dayt">'+esc(x.t)+'</div>'+tl(x,sel===cur&&phase==='during')+stayBox(x)+
+  (CITY[x.c].lat?'<div class="acts"><button class="btn" type="button" data-food="'+x.c+'">'+ic('food')+esc(CITY[x.c].n)+'のご飯</button><button class="btn" type="button" data-city="'+x.c+'">'+ic('map')+'地図</button></div>':'');
+  $('prev').disabled=sel===0;$('nxt').disabled=sel===DAYS.length-1;
+  $('prev').style.opacity=sel===0?.4:1;$('nxt').style.opacity=sel===DAYS.length-1?.4:1;
+}
+function setDay(i){sel=Math.max(0,Math.min(DAYS.length-1,i));renderStrip();renderDay()}
+
+/* ---------- 地図 ---------- */
+const ROUTES=[['lima','iquitos','air'],['lima','cusco','air'],['cusco','ollanta','car'],['ollanta','aguas','car'],['aguas','cusco','car'],['cusco','lapaz','air'],['lapaz','uyuni','bus'],['lapaz','scz','air'],['scz','lima','air']];
+let selCity=inTrip(cityNow())?cityNow():(phase==='during'&&CITY[DAYS[cur].c].lat?DAYS[cur].c:'lima');
+function drawOne(svg,box,ratio,keys,grid,big){
+  const W=Math.max(300,svg.clientWidth||520),H=Math.round(W*ratio);svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const [lo0,lo1,la0,la1]=box,pad=26,kx=Math.cos(((la0+la1)/2)*Math.PI/180);
+  const sc=Math.min((W-2*pad)/((lo1-lo0)*kx),(H-2*pad)/(la0-la1)),ox=(W-sc*(lo1-lo0)*kx)/2,oy=(H-sc*(la0-la1))/2;
+  const P=c=>[ox+(c.lon-lo0)*kx*sc,oy+(la0-c.lat)*sc];let g='';
+  if(grid){for(let lo=-78;lo<=-62;lo+=4){const x=ox+(lo-lo0)*kx*sc;g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="#fff" stroke-opacity=".35"/><text x="'+(x+3)+'" y="'+(H-7)+'" font-size="11" fill="var(--sub)">'+(-lo)+'°W</text>'}
+   for(let la=-4;la>=-22;la-=4){const y=oy+(la0-la)*sc;g+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="#fff" stroke-opacity=".35"/><text x="5" y="'+(y-4)+'" font-size="11" fill="var(--sub)">'+(-la)+'°S</text>'}}
+  const st={air:'stroke="var(--red)" stroke-dasharray="7 6" stroke-width="2.5"',car:'stroke="var(--indigo)" stroke-width="3.5" stroke-linecap="round"',bus:'stroke="var(--warn)" stroke-dasharray="1 6" stroke-linecap="round" stroke-width="4"'};
+  ROUTES.forEach(([a,b,m])=>{if(!keys.includes(a)||!keys.includes(b)||(big&&a==='aguas'&&b==='cusco'))return;const p=P(CITY[a]),q=P(CITY[b]);
+   if(m==='air'){const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,dx=q[0]-p[0],dy=q[1]-p[1];g+='<path d="M'+p[0]+' '+p[1]+' Q'+(mx-dy*.18)+' '+(my+dx*.18)+' '+q[0]+' '+q[1]+'" fill="none" pointer-events="none" '+st[m]+'/>'}
+   else g+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" pointer-events="none" '+st[m]+'/>'});
+  const ord=big?keys:[...keys.filter(k=>CITY[k].hide),...keys.filter(k=>!CITY[k].hide)];
+  ord.forEach(k=>{const c=CITY[k],[x,y]=P(c),lab=big?(c.big||c.n):(c.hide?'':(c.main||c.n));
+   if(!big&&c.hide){g+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="var(--card)" stroke="var(--ink)" stroke-width="2" pointer-events="none"/>';return}
+   const on=k===selCity||(!big&&k==='cusco'&&/ollanta|aguas/.test(selCity));
+   g+='<g class="pt" data-city="'+k+'" role="button" tabindex="0" aria-label="'+esc(c.n)+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+y+'" r="24" fill="transparent"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="15" fill="var(--red)" opacity=".2"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="'+(on?8:6.5)+'" fill="'+(on?'var(--red)':'var(--card)')+'" stroke="'+(on?'#fff':'var(--ink)')+'" stroke-width="2.5"/>'+
+   (lab?(()=>{const lx=x+(big?c.bx:c.dx),ly=y+(big?c.by:c.dy),an=big?c.ba:c.anc,w=lab.length*14+8,rx=an==='end'?lx-w:an==='middle'?lx-w/2:lx-4;const X0=Math.min(rx,x-22),Y0=Math.min(ly-18,y-22),X1=Math.max(rx+w,x+22),Y1=Math.max(ly+8,y+22);return '<rect x="'+X0+'" y="'+Y0+'" width="'+(X1-X0)+'" height="'+(Y1-Y0)+'" fill="transparent"/>'})():'')+
+   (lab?'<text x="'+(x+(big?c.bx:c.dx))+'" y="'+(y+(big?c.by:c.dy))+'" text-anchor="'+(big?c.ba:c.anc)+'" font-size="'+(on?15:13.5)+'" font-weight="'+(on?900:700)+'" fill="var(--ink)" stroke="var(--card)" stroke-opacity=".85" stroke-width="4" paint-order="stroke" font-family="Noto Sans JP,sans-serif">'+esc(lab)+'</text>':'')+'</g>'});
+  svg.innerHTML=g;
+}
+function drawMap(){drawOne($('mapsvg'),[-79,-61.5,-1.5,-22.5],1.02,['scz','lima','iquitos','cusco','ollanta','aguas','lapaz','uyuni'],1,0);drawOne($('mapsvg2'),[-72.62,-71.9,-13.05,-13.62],.62,['aguas','ollanta','cusco'],0,1)}
+function renderCity(){
+  const c=CITY[selCity],days=DAYS.map((x,i)=>[x,i]).filter(([x])=>x.c===selCity||x.c0===selCity||x.items.some(it=>it.at===selCity));
+  const stays=[...new Set(days.map(([x])=>x.stay).filter(s=>s&&!/バス/.test(s)))];const n=SHOPS.filter(s=>s.c===selCity).length;
+  $('citypanel').innerHTML=imgFig('c:'+selCity,c.n+'の町並み（イメージ）','pic cpic')+(selCity==='aguas'?imgFig('c:mapi','マチュピチュ遺跡','pic cpic'):'')+'<h3 style="font-size:21px;font-weight:900">'+esc(c.n)+'</h3>'+(c.alt?'<div class="muted">'+esc(c.alt)+'</div>':'')+
+   (days.length?'<div class="overview" style="margin-top:6px">'+days.map(([x,i])=>'<button class="row" type="button" data-day="'+i+'"><span class="num">'+esc(dayLabel(x))+' <span class="muted">'+WD[pd(x.d).getDay()]+'</span></span><span>'+esc(x.t)+'</span><span></span></button>').join('')+'</div>':'<p class="muted">乗り継ぎで通るだけです。</p>')+
+   (stays.length?'<div class="stay">'+ic('bed')+'<span><span class="muted">泊まり</span><b>'+stays.map(esc).join('、')+'</b></span></div>':'')+
+   '<div class="acts"><a class="btn" href="'+gmap(c.es+', '+c.cc)+'" target="_blank" rel="noopener">'+ic('pin')+'Googleマップで開く</a>'+(n?'<button class="btn pri" type="button" data-food="'+selCity+'">'+ic('food')+'ご飯 '+n+'軒</button>':'')+'</div>';
+}
+
+/* ---------- ご飯 ---------- */
+const IMG={"d:Sopa de maní": ["img/d_sopa_de_mani.webp", "Bolivia Photos", "CC BY-SA 2.0", "Sopa de Maní de Bolivia.jpg", ""], "d:Inca Kola": ["img/d_inca_kola.webp", "Markus Leupold-Löwenthal", "CC BY-SA 3.0", "IncaKolaBottleGlass.jpg", ""], "d:Picarones": ["img/d_picarones.webp", "Suedehead", "CC BY-SA 2.0", "Picarones!.jpg", ""], "d:Chiriuchu": ["img/d_chiriuchu.webp", "Chalisimo5", "CC BY-SA 4.0", "Chiriuchu.jpg", ""], "d:Ají de gallina": ["img/d_aji_de_gallina.webp", "Feralbt", "CC BY-SA 3.0", "Ají de gallina.jpg", ""], "d:Cuy": ["img/d_cuy.webp", "Carlo Brescia", "CC BY-SA 4.0", "Cuy al horno en La Chomba, Cusco.jpg", ""], "d:Silpancho": ["img/d_silpancho.webp", "Ever Lecoña Hilari", "CC BY-SA 4.0", "Silpancho cochabambino.jpg", ""], "d:Chicha morada": ["img/d_chicha_morada.webp", "young shanahan from Bogotá, Colombia", "CC BY 2.0", "Chicha Morada 2017.jpg", ""], "d:Pollo a la brasa": ["img/d_pollo_a_la_brasa.webp", "Dtarazona", "Public domain", "Pollo a la brasa pierna con papas.JPG", ""], "d:Lomo saltado": ["img/d_lomo_saltado.webp", "Dtarazona", "CC BY-SA 4.0", "Lomo saltado El Fogon Huaraz 19122009.JPG", ""], "a:18": ["img/a_21.webp", "Håkan Svensson (Xauxa)", "CC BY 2.5", "Cusco Coricancha Inti-Huasi main view.jpg", ""], "a:26": ["img/a_29.webp", "PsamatheM", "CC BY-SA 4.0", "03-Valle de la Luna (La Paz)-26.jpg", ""], "d:Rocoto relleno": ["img/d_rocoto_relleno.webp", "Idan Robbins", "CC BY-SA 4.0", "Rocoto relleno.jpg", ""], "d:Pique macho": ["img/d_pique_macho.webp", "MollySVH", "CC BY 2.0", "Pique Macho Bolivia.jpg", ""], "c:lapaz": ["img/c_lapaz.webp", "Murray Foubister", "CC BY-SA 2.0", "Panorama La Paz, Bolivia (24473584779).jpg", ""], "d:Arroz chaufa": ["img/d_arroz_chaufa.webp", "Dtarazona", "Public domain", "Arroz chaufa simple.JPG", ""], "d:Anticuchos": ["img/d_anticuchos.webp", "Manuel González Olaeche", "CC BY-SA 3.0", "Anticucho del Perú.JPG", ""], "a:8": ["img/a_11.webp", "Ctrl303~commonswiki ass", "Public domain", "Belen Iquitos Peru.JPG", ""], "a:30": ["img/a_33.webp", "Herr stahlhoefer", "Public domain", "Vila de Colchani, Bolivia.jpg", ""], "c:cusco": ["img/c_cusco.webp", "Diego Delso", "CC BY-SA 4.0", "Plaza de Armas, Cusco, Perú, 2015-07-31, DD 53-56 PAN.jpg", ""], "d:Causa": ["img/d_causa.webp", "Manuel González Olaeche", "CC BY-SA 3.0", "Causa limeña.JPG", ""], "a:15": ["img/a_18.webp", "EASLYHAKS", "CC BY-SA 4.0", "Vista de Phutuq K'usi desde Machu Picchu.jpg", ""], "a:4": ["img/a_7.webp", "Diego Delso", "CC BY-SA 4.0", "Huaca Pucllana, Lima, Perú, 2015-07-28, DD 128.JPG", ""], "a:10": ["img/a_13.webp", "Bernard Gagnon", "CC BY-SA 3.0", "Ollantaytambo, Peru.jpg", ""], "d:Ceviche": ["img/d_ceviche.webp", "MiguelAlanCS", "CC BY-SA 4.0", "Ceviche peruano 2.jpg", ""], "c:uyuni": ["img/c_uyuni.webp", "Christopher Crouzet", "CC BY-SA 4.0", "Reflection on the Salar de Uyuni, bolivia.jpg", ""], "a:27": ["img/a_30.webp", "SaraWayra", "CC BY-SA 4.0", "Cholitas luchadoras 06.jpg", ""], "d:Chicharrón": ["img/d_chicharron.webp", "Soncco", "CC BY-SA 3.0", "Chicharron Cerdo Cusco.jpg", ""], "a:2": ["img/a_5.webp", "Avodrocc", "CC BY 2.0", "Miraflores Beach (Lima, Peru) 00.jpg", ""], "a:19": ["img/a_22.webp", "JustEMV", "CC BY-SA 4.0", "San Pedro Market.jpg", ""], "d:Pachamanca": ["img/d_pachamanca.webp", "Jilmer Atanacio Inocente", "CC BY-SA 4.0", "Pachamanca de cerdo.jpg", ""], "c:lima": ["img/c_lima.webp", "McKay Savage from London, UK", "CC BY 2.0", "Peru - Lima 104 - evening light over Limas gorgeous coast (7012752445).jpg", ""], "d:Salteña": ["img/d_saltena.webp", "Tamorlan", "CC BY 3.0", "Salteñas (Plaza Mayor)-2011-01.JPG", ""], "a:3": ["img/a_6.webp", "不明", "CC BY-SA 4.0", "Seated Figure Bottle in Museo Larco - Lima.jpg", ""], "a:23": ["img/a_26.webp", "JoseJordanFotografia", "CC BY-SA 4.0", "Basílica de San Francisco, La Paz.jpg", ""], "a:21": ["img/a_24.webp", "Ana Luz MH", "CC BY-SA 4.0", "Mirador Killi Killi, La Paz.jpg", ""], "s:39": ["img/s_39.webp", "Scarton", "Public domain", "BembosCusco.JPG", "アルマス広場の店舗（地図の店と同じかは未確認）"]};
+const SHOPS=[
+ {c:'lima',n:'Al Toke Pez',q:'Al Toke Pez, Av. Angamos Este 886, Surquillo, Lima',w:[[[11.0,16.5]],[[11.0,16.5]],[[11.0,16.5]],[[11.0,16.5]],[[11.0,16.5],[19.0,22.0]],[[11.0,16.5],[19.0,22.0]],[[11.0,16.5],[19.0,22.0]]],a:'スルキーヨ（Av. Angamos Este 886）',t:'セビーチェのカウンター',p:'S/25〜30（約1,170〜1,400円）',k:7,m:'12席ほど。開店と同時に行かないと並ぶという口コミ',s:['lunch','cheap'],fe:"12席ほどのカウンターだけの小さな店",im:"d:Ceviche"},
+ {c:'lima',n:'Mercado N.º 1 de Surquillo',q:'Mercado N° 1 de Surquillo, Lima',w:[[[7.5,17.0]],[[7.5,17.0]],[[7.5,17.0]],[[7.5,17.0]],[[7.5,17.0]],[[7.5,17.0]],[[7.5,17.0]]],a:'スルキーヨ',t:'市場の食堂',p:'定食S/15〜40、セビーチェS/20〜35',k:7,m:'9時〜14時ごろ。料理人も買い物に来る市場',s:['morning','cheap','lunch']},
+ {c:'lima',n:'La Mar',q:'La Mar Cebichería, Av. La Mar 770, Miraflores, Lima',w:[[[11.5,17.5]],[[12,17]],[[12,17]],[[12,17]],[[12,17]],[[12,19]],[[11.5,17.5]]],a:'ミラフローレス（Av. La Mar 770）',t:'セビーチェの有名店',p:'S/80〜150（約3,700〜7,000円）',k:7,m:'昼のみ・予約不可・魚がなくなると終わり。営業時間はTripadvisorの情報（Googleマップには出ていなかった）。週末は11:30から並ぶという声。2026年の雑誌の賞「海の幸の部」で最優秀',s:['lunch'],hs:"Tripadvisor",od:"クラシックなセビーチェ、ティラディート（刺身のような薄切り）、カウサ・レジェーナ（ポテトの重ね）（Table Journey）",im:"d:Ceviche"},
+ {c:'lima',n:'Canta Rana',q:'Canta Rana, Génova 101, Barranco, Lima',w:[[[11.0,20.0]],[[11.0,18.0]],[[11.0,22.0]],[[11.0,22.0]],[[11.0,22.0]],[[11.0,22.0]],[[11.0,22.0]]],a:'バランコ（Génova 101）',t:'海の幸の大衆食堂',p:'料理S/20〜40',k:6,m:'2026年の「最高の大衆食堂」。月曜は18時、日曜は20時まで',s:['lunch','group'],im:"d:Ceviche"},
+ {c:'lima',n:'Isolina',q:'Isolina Taberna Peruana, Av. San Martín 101, Barranco, Lima',w:[[[9.0,11.0],[12.0,22.0]],[[12.0,22.0]],[[12.0,22.0]],[[12.0,22.0]],[[12.0,23.0]],[[12.0,23.0]],[[9.0,11.0],[12.0,23.0]]],a:'バランコ（Av. San Martín 101）',t:'ペルーの家庭料理',p:'料理S/23〜83（2022年）',k:5,m:'量が多く6人で分けるのに向く。予約できる（+51 943 833 031）',s:['group','lunch']},
+ {c:'lima',n:'La Lucha Sanguchería',q:'La Lucha Sangucheria Criolla, Av. José Larco 999, Miraflores, Lima',pid:'ChIJU-JWWR7IBZERfbLL1w-dyj0',w:[[[8.0,24.0]],[[8.0,24.0]],[[8.0,24.0]],[[8.0,24.0]],[[8.0,24.0]],[[8.0,26.0]],[[8.0,27.0]]],a:'ミラフローレス（ケネディ公園の近く、Larco 999など）・空港',t:'豚肉のサンドイッチ',p:'約S/24（約1,100円）',k:5,m:'深夜に強い。毎日0時まで、金は2時・土は3時まで（Larco 999の店）',s:['late','cheap','airport']},
+ {c:'lima',n:'Punto Azul',q:'Punto Azul, Ca. San Martín 595, Miraflores, Lima',pid:'ChIJY7V5mR7IBZERZyY5uRFw180',w:[[[11.0,16.0]],[[12.0,22.0]],[[11.0,24.0]],[[11.0,24.0]],[[11.0,24.0]],null,[[11.0,24.0]]],a:'ミラフローレス（Calle San Martín 595）',t:'セビーチェ',p:'1人S/40〜120（約1,870〜5,600円・Googleマップの目安）',k:4,m:'Google口コミ1万件以上で4.6',s:['lunch'],od:"セビーチェ・ミクスト（魚介の盛り合わせ）とレチェ・デ・ティグレ（セビーチェの汁を小さなグラスで）（Table Journey）。魚介のチャーハン、ハレア（魚介のフライの盛り合わせ）も人気（口コミ）",im:"d:Ceviche"},
+ {c:'lima',n:'El Mercado',q:'El Mercado Rafael Osterling, Miraflores, Lima',w:[[[12.5,17.0]],[],[[12.5,17.0]],[[12.5,17.0]],[[12.5,17.0]],[[12.5,17.0]],[[12.5,17.0]]],a:'ミラフローレス',t:'海の幸と郷土料理',p:'1人S/80〜200（約3,730〜9,330円・Googleマップの目安）',k:4,m:'有名シェフの気軽な店',s:['lunch'],od:"その日のセビーチェとティラディート。13:30は混み、15:30は空いているという記事（Table Journey）",fe:"テラスの店。昼だけ（Table Journey）",im:"d:Tiradito"},
+ {c:'lima',n:'El Chinito',q:'El Chinito, C. Grimaldo del Solar 113, Miraflores, Lima',pid:'ChIJZeYjkhvIBZER-hq-26eNTic',w:[[[7.0,15.0]],[[8.0,20.5]],[[8.0,20.5]],[[8.0,20.5]],[[8.0,20.5]],[[8.0,20.5]],[[8.0,20.5]]],a:'ミラフローレス（Grimaldo del Solar 113）。リマに何店もある',t:'サンドイッチ',p:'S/14〜25',k:3,m:'2026年の雑誌のサンドイッチ店リストに入っている',s:['cheap','morning']},
+ {c:'lima',n:'Siete Sopas',q:'Siete Sopas, Av. Angamos Este 609, Surquillo, Lima',w:[[[0,24]],[[0,24]],[[9.0,24.0]],[[0,24]],[[0,24]],[[0,24]],[[0,24]]],a:'スルキーヨ（Angamos 609）など',t:'スープと家庭料理',p:'約S/35',k:3,m:'「24時間営業」というサイトと「24時間はやめた」という記事がある。体調が悪い時のスープに',s:['sick','late'],im:"d:Caldo de gallina"},
+ {c:'lima',n:'Anticuchos Grimanesa',q:'Anticuchos Grimanesa Vargas, Miraflores, Lima',w:[[],[[15.5,22.25]],[[15.5,22.25]],[[15.5,22.25]],[[15.5,22.25]],[[15.5,22.25]],[[15.5,22.25]]],a:'ミラフローレス',t:'アンティクーチョ（牛の心臓の串焼き）',p:'S/22〜35',k:3,m:'2023年の「最高の大衆食堂」',s:['group'],im:"d:Anticuchos"},
+ {c:'lima',n:'El Tío Mario',q:'El Tio Mario, Jr. Zepita 214, Barranco, Lima',pid:'ChIJ557rg-23BZER85daPRi8aHg',w:[[],[[16.0,24.0]],[[16.0,24.0]],[[16.0,24.0]],[[16.0,24.0]],[[12.0,24.0]],[[12.0,24.0]]],a:'バランコ（Jr. Zepita 214、ため息橋の近く）',t:'アンティクーチョ、ピカロン',p:'1人S/40〜60（約1,870〜2,800円・Googleマップの目安）',k:1,m:'現金のみ・22時すぎは行列という口コミ。日曜は休み',s:['late'],im:"d:Anticuchos"},
+ {c:'lima',n:'Anticuchos Betty',q:'Anticuchos Betty, Calle Pazos, Barranco, Lima',w:[[[18.5,26.0]],[[18.5,26.0]],[[18.5,26.0]],[[18.5,26.0]],[[18.5,26.75]],[[18.5,27.5]],[[18.5,27.5]]],a:'バランコ（Calle Pazos 99A）',t:'アンティクーチョ',p:'1人S/1〜20（約50〜930円・Googleマップの目安）',k:1,m:'毎晩18:30から。夜中2時ごろまで、金・土は3時半まで',s:['late'],im:"d:Anticuchos"},
+ {c:'lima',n:'Chifa Titi',q:'Chifa Titi, Av. Javier Prado Este 1212, San Isidro, Lima',w:[[[12.75,15.75]],[],[[12.75,14.75],[18.75,20.5]],[[12.75,14.75],[18.75,20.5]],[[12.75,14.75],[18.75,20.5]],[[12.75,14.75],[18.75,20.5]],[[12.75,14.75],[18.75,20.5]]],a:'サン・イシドロ（Av. Javier Prado Este 1212）',t:'チーファ（ペルー風中華）',p:'1人S/60〜160（約2,800〜7,470円・Googleマップの目安）',k:2,m:'雑誌の「最高のチーファ」に4年連続',s:['group'],im:"d:Arroz chaufa"},
+ {c:'lima',n:'Hou Wha',q:'Hou Wha, Calle Carlos Tenaud 490, Miraflores, Lima',w:[[[12.0,20.0]],[[12.0,15.5],[19.0,23.0]],[[12.0,15.5],[19.0,23.0]],[[12.0,15.5],[19.0,23.0]],[[12.0,15.5],[19.0,23.0]],[[12.0,15.5],[19.0,23.0]],[[12.0,15.5],[19.0,23.0]]],a:'ミラフローレス（Calle Carlos Tenaud 490）',t:'チーファ',p:'1人S/40〜120（約1,870〜5,600円・Googleマップの目安）',k:1,m:'同じ賞の候補',s:['group'],im:"d:Arroz chaufa"},
+ {c:'lima',n:'リマ空港のフードホール',q:'Aeropuerto Internacional Jorge Chávez, Callao',a:'新ターミナル',t:'Papacho\'s、El Bodegón、Pardos Chicken、La Luchaなど',p:'',k:1,m:'2026年5月時点',s:['airport']},
+ {c:'iquitos',n:'Blanquita',q:'Restaurante Blanquita, Iquitos',w:[[],[[17.5,23.5]],[[17.5,23.5]],[[17.5,22.0]],[[17.5,23.5]],[[17.5,23.5]],[[17.5,23.5]]],a:'イキトス',t:'地元の食堂（フアネ、タカチョ、パイチェ）',p:'安い',k:3,m:'「地元の人が多い」「一番おいしいフアネ」。夕方17:30から・日曜は休み',s:['cheap','group'],im:"d:Juane"},
+ {c:'iquitos',n:'Ikiitu',q:'Ikiitu Restaurante, Iquitos',w:[[[11.0,17.0]],[[11.0,22.5]],[[11.0,22.5]],[[11.0,22.5]],[[11.0,22.5]],[[11.0,22.5]],[[11.0,22.5]]],a:'イキトス',t:'アマゾン料理',p:'中くらい',k:2,m:'「観光客より地元の人が多い」。口コミ4.8（1,900件以上）',s:['group']},
+ {c:'iquitos',n:'Fitzcarraldo',q:'Restaurante Fitzcarraldo, Napo 102, Iquitos',w:[[[8.0,24.0]],[[10.0,24.0]],[[10.0,24.0]],[[10.0,24.0]],[[10.0,25.0]],[[10.0,25.0]],[[10.0,25.0]]],a:'川沿いの通り（Napo 102）',t:'郷土料理',p:'中くらい',k:3,m:'一日中開いている。川沿いの店は観光客向けで高めという声も',s:['lunch']},
+ {c:'iquitos',n:'Chef Paz',q:'Chef Paz Restaurant, Jirón Putumayo 468, Iquitos',w:[[[10.0,16.0]],[[12.0,16.0],[19.0,23.0]],[[12.0,16.0],[19.0,23.0]],[[12.0,16.0],[19.0,23.0]],[[12.0,16.0],[19.0,23.0]],[[12.0,16.0],[19.0,23.0]],[[12.0,16.0],[19.0,23.0]]],a:'Putumayo 468',t:'セビーチェなど',p:'中くらい',k:2,m:'「町で一番のセビーチェ」という声',s:['lunch'],im:"d:Ceviche"},
+ {c:'iquitos',n:'Al Frío y al Fuego',q:'Embarcadero Al Frío y al Fuego, Av. La Marina 138, Iquitos',w:[[[12,22]],[[12,18]],[[12,18]],[[12,18]],[[12,22]],[[12,22]],[[12,22]]],a:'Av. La Marina 138の桟橋から船で',t:'川に浮かぶレストラン',p:'高め',k:3,m:'プールもある',s:['group']},
+ {c:'iquitos',n:'ベレン市場',q:'Mercado de Belén, Iquitos',a:'イキトス',t:'市場の屋台',p:'$3〜8（約480〜1,280円）',k:3,m:'朝がいちばんにぎやか。貴重品に注意',s:['morning','cheap'],im:"a:11"},
+ {c:'ollanta',n:'Chuncho',q:'Chuncho, Plaza de Armas, Ollantaytambo',a:'アルマス広場',t:'ペルーの郷土料理',p:'',k:5,m:'「一番本物のペルー料理」。自分たちの畑の食材',s:['lunch','group'],w:[[[12, 15], [18, 21]], [[12, 15], [18, 21]], [[12, 15], [18, 21]], [[12, 15], [18, 21]], [[12, 15], [18, 21]], [[12, 15], [18, 21]], [[12, 15], [18, 21]]],hs:"Peru For Less（旅行会社の記事・2019年更新）。昼12〜15時と夜18〜21時",od:"ロコト・レジェーノ（辛い唐辛子の肉詰め）、カルド・デ・ガジーナ（鶏のスープ）、アルパカのアンティクーチョ。いろいろ食べたいならコース「Chuncho banquet」（Peru For Less・Fodor’s・口コミ）",fe:"2階の店で、広場が見える（口コミ）",im:"d:Rocoto relleno"},
+ {c:'ollanta',n:'Café Mayu',q:'Café Mayu, Estación Ollantaytambo',w:[[[5,21]],[[5,21]],[[5,21]],[[5,21]],[[5,21]],[[5,21]],[[5,21]]],a:'オリャンタイタンボ駅の中',t:'カフェ・パン',p:'1人S/20〜40（約930〜1,870円・Googleマップの目安）',k:3,m:'毎日5時〜21時。列車の前に便利',s:['morning','airport']},
+ {c:'ollanta',n:'Hearts Café',q:'Hearts Café, Av. Ventiderio, Ollantaytambo',a:'Av. Ventiderio',t:'気軽な食堂',p:'',k:3,m:"ベジタリアンの料理もある。朝7時から開いているという情報（Trip.com。閉まる時間は分からない）",s:['cheap']},
+ {c:'ollanta',n:'Amanto',q:'Amanto Cocina Sagrada, Ollantaytambo',w:[[[12.5,21]],[[12.5,21]],[[12.5,21]],[[12.5,21]],[[12.5,21]],[[12.5,21]],[[12.5,21]]],a:'アルマス広場',t:'今風のペルー料理',p:'1人S/40〜120（約1,870〜5,600円・Googleマップの目安）',k:2,m:'「ペルーで一番おいしかった食事のひとつ」',s:['lunch']},
+ {c:'aguas',n:'市場2階の食堂',q:'Mercado de Abastos, Machu Picchu Pueblo',a:'駅とバス乗り場の近く',t:'地元の人の定食',p:'S/12〜18（約560〜840円）',k:4,m:'町でいちばん安い。小銭で払う',s:['cheap','lunch']},
+ {c:'aguas',n:'Indio Feliz',q:'Indio Feliz, Lloque Yupanqui 103, Machu Picchu Pueblo',w:[[[11.5,22]],[[11.5,22]],[[11.5,22]],[[11.5,22]],[[11.5,22]],[[11.5,22]],[[11.5,22]]],a:'Lloque Yupanqui 103',t:'フランスとペルーの料理',p:'1人S/60〜140（約2,800〜6,530円・Googleマップの目安）',k:4,m:'町の定番。特別な夕食に。混む時期は予約',s:['group']},
+ {c:'aguas',n:'Mapacho',q:'Mapacho, Av. Imperio de los Incas 614, Machu Picchu Pueblo',w:[[[10,22]],[[10,22]],[[10,22]],[[10,22]],[[10,22]],[[10,22]],[[10,22]]],a:'Av. Imperio de los Incas 614（川沿い）',t:'ペルー料理・地ビール',p:'1人S/40〜140（約1,870〜6,530円・Googleマップの目安）',k:3,m:'駅から2分',s:['lunch','group','airport']},
+ {c:'aguas',n:'Apu Inti',q:'Apu Inti Restaurante, Machu Picchu Pueblo',w:[[[7,21]],[[7,21]],[[7,21]],[[7,21]],[[7,21]],[[7,21]],[[7,21]]],a:'市場とバス乗り場の隣',t:'安いペルー料理',p:'',k:2,m:'朝7時から。安いお昼の定食',s:['morning','cheap']},
+ {c:'aguas',n:'Mesa 7',q:'Mesa 7 Restaurante, Machu Picchu Pueblo',w:[[[6.5,20.5]],[[6.5,20.5]],[[6.5,20.5]],[[6.5,20.5]],[[6.5,20.5]],[[6.5,20.5]],[[6.5,20.5]]],a:'Puente Sinchi Roca（バス乗り場から1分）',t:'ペルー料理・ピザ',p:'1人S/40〜60（約1,870〜2,800円・Googleマップの目安）',k:1,m:'朝6:30から開いている数少ない店',s:['morning']},
+ {c:'aguas',n:'Chullpi',q:'Av. Pachacútec, Machu Picchu Pueblo',a:'Av. Pachacútec（地図は通りを表示）',t:'アンデス料理',p:'高くてもS/40くらい',k:1,m:'Googleマップでは店が見つからなかった（2026年12月）',s:['lunch']},
+ {c:'cusco',n:'サン・ペドロ市場',q:'Mercado Central de San Pedro, Cusco',w:[[[6.5,16]],[[6.5,16]],[[6.5,16]],[[6.5,16]],[[6.5,16]],[[6.5,16]],[[6.5,18]]],a:'中心部',t:'市場の食堂・ジュース',p:'定食S/6〜15、スープS/5〜8',k:10,m:'クスコでいちばん安い。朝7〜9時は鶏のスープ。現金のみ。客が多く目の前で作っている屋台を選ぶ',s:['morning','cheap','sick','lunch'],od:"カルド・デ・ガジーナ（鶏の丸ごとスープ。麺も入る）と、ジュースの屋台（The Planet D）",im:"a:22"},
+ {c:'cusco',n:'Chicha',q:'Chicha por Gastón Acurio, Plaza Regocijo 261, Cusco',w:[[[12,22.5]],[[12,22.5]],[[12,22.5]],[[12,22.5]],[[12,22.5]],[[12,22.5]],[[12,22.5]]],a:'レゴシホ広場261',t:'今風のアンデス料理',p:'中〜高め',k:4,m:'2025年の雑誌の「クスコの最高のレストラン」の候補',s:['lunch','group']},
+ {c:'cusco',n:'Cicciolina',q:'Cicciolina, Calle Palacio 110, Cusco',w:[[[12.5,21.25]],[[12.5,21.25]],[[12.5,21.25]],[[12.5,21.25]],[[12.5,21.25]],[[12.5,21.25]],[[12.5,21.25]]],a:'Calle Palacio 110（2階）',t:'ペルーと地中海の料理',p:'中くらい',k:4,m:'「とても安定している」。予約推奨',s:['group']},
+ {c:'cusco',n:'Papacho\'s',q:'Plaza de Armas, Cusco, Peru',h:[12,24],a:'アルマス広場（Portal de Belén 115、2階）',t:'ハンバーガー',p:'',k:4,m:'毎日12時〜24時。広場が見える。Googleマップでは店が見つからなかった（2026年12月）ので、地図はアルマス広場を表示',s:['late']},
+ {c:'cusco',n:'Pachapapa',q:'Pachapapa, San Blas, Cusco',w:[[[12,22]],[[12,22]],[[12,22]],[[12,22]],[[12,22]],[[12,22]],[[12,22]]],a:'サン・ブラス',t:'クスコの伝統料理',p:'中くらい',k:2,m:'2025年の雑誌の候補。クイ（1匹S/45〜70）を6人で分けるなら',s:['group'],im:"d:Cuy"},
+ {c:'cusco',n:'Cusqueñísima Picantería',q:'Cusqueñísima Picantería, Av. José Gabriel Cosio 401, Cusco',a:'Av. José Gabriel Cosio 401（中心から少し離れる）',t:'クスコの古い郷土料理',p:'1人S/40〜60（約1,870〜2,800円・Googleマップの目安）',k:2,m:'雑誌の候補。地元の人が行く店',s:['lunch'],od:"チュペ（具だくさんのスープ）、プチェロ（煮込み）、地元の飲み物チチャ。「量がとても多い」という口コミ（Wanderlog）"},
+ {c:'cusco',n:'Anticuchos Nancy',q:'Anticuchos Nancy, Cusco',w:[[],[[18,22.5]],[[18,22.5]],[[18,22.5]],[[18,22.5]],[[18,23]],[[18,23]]],a:'アルマス広場の近く',t:'アンティクーチョの屋台',p:'1人S/1〜20（約50〜930円・Googleマップの目安）',k:1,m:'夕方6時から。地元の人が並ぶ。日曜は休み',s:['group','cheap'],im:"d:Anticuchos"},
+ {c:'cusco',n:'Bembos',q:'Bembos Real Plaza, Cusco',pid:'ChIJn88zFKx_bpERwcJO_rTS4pk',w:[[[11,21]],[[11,21]],[[11,21]],[[11,21]],[[11,21]],[[11,21]],[[11,21]]],a:'Googleマップで出るのはReal Plaza（ショッピングモール、中心から東へ約3km）の店。アルマス広場の店はマップでは見つからなかった',t:'ペルーのハンバーガーチェーン',p:'',k:1,m:'21時まで',s:['cheap']},
+ {c:'lapaz',n:'Paceña La Salteña',q:'Paceña La Salteña, Loayza 233, La Paz, Bolivia',w:[[[8.5,15]],[[8.5,14.5]],[[8.5,14.5]],[[8.5,14.5]],[[8.5,14.5]],[[8.5,14.5]],[[8.5,15]]],a:'中心部（Loayza 233）、ソポカチ（20 de Octubre）など',t:'サルテーニャ',p:'1個約8Bs（約110円）',k:8,m:'ラパスでいちばん名前が挙がった店。「辛い牛肉が一番」。昼ごろ売り切れるので午前中に',s:['morning','cheap'],im:"d:Salteña"},
+ {c:'lapaz',n:'Popular Cocina Boliviana',q:'Popular Cocina Boliviana, Calle Murillo 826, La Paz, Bolivia',w:[[],[[12,14.5]],[[12,14.5]],[[12,14.5]],[],[],[[12,14.5]]],a:'中心部（Calle Murillo 826）',t:'今風のボリビア料理',p:'3品のコース約100Bs（約1,300円）',k:5,m:'昼のみ（12:00〜14:30）・予約なし・並ぶ。中南米のベスト50のリストにも',s:['lunch']},
+ {c:'lapaz',n:'ランサ市場・ロドリゲス市場',q:'Mercado Rodríguez, La Paz, Bolivia',w:[[[6,20]],[[6,20]],[[6,20]],[[6,20]],[[6,20]],[[6,20]],[[6,20]]],a:'中心部',t:'市場の食堂',p:'15〜30Bs',k:4,m:'ロドリゲス市場は5時〜21時ごろ、週末がにぎやか',s:['morning','cheap','lunch']},
+ {c:'lapaz',n:'Gustu',q:'Gustu, Calle 10 300, Calacoto, La Paz, Bolivia',w:[[],[],[[12.5,14.5],[18,21]],[[12.5,14.5],[18,21]],[[12.5,14.5],[18,21]],[[12.5,14.5],[18,21]],[[12.5,14.5],[18,20.5]]],a:'カラコト（Calle 10 300）',t:'ボリビアの食材だけの高級店',p:'400〜800Bs（約5,300〜10,600円）',k:6,m:'予約が必要。一度だけ贅沢するなら。日・月は休み',s:['group']},
+ {c:'lapaz',n:'Ali Pacha',q:'Ali Pacha, Calle Colón 1306, La Paz, Bolivia',w:[[],[[12,16]],[[12,16]],[[12,15],[18,22]],[[12,15],[18,22]],[[12,15],[18,22]],[]],a:'中心部（Calle Colón 1306）',t:'植物だけのコース料理',p:'約200〜350Bs',k:3,m:'元Gustuの料理人の店。土・日は休み',s:['group']},
+ {c:'lapaz',n:'Las Cholas',q:'Las Cholas, La Paz, Bolivia',w:[[[10,22]],[[10,22]],[[10,22]],[[10,22]],[[10,22]],[[10,22]],[[10,22]]],a:'ラ・フロリダ／カラコト',t:'サンドイッチ・デ・チョラ（豚のロースト）',p:'15〜25Bs',k:2,m:'午後〜夕方の食べ物',s:['cheap'],im:"d:Sándwich de chola"},
+ {c:'lapaz',n:'Café del Mundo',q:'Café del Mundo, Sagarnaga 324, La Paz, Bolivia',pid:'ChIJZV4kn3YgX5ER0Ek0N4J7VwY',w:[[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]]],a:'Calle Sagarnaga 324',t:'カフェ',p:'お昼の定食約40Bs',k:1,m:'大盛りの朝ごはん',s:['morning']},
+ {c:'lapaz',n:'Api Orureño',q:"Api Orureño \"Pascuala\", Indaburo, La Paz",a:"Indaburo通り",t:'アピ（紫トウモロコシの熱い飲み物）',p:"1人1〜20Bs（約13〜270円・Googleマップの目安）",k:1,m:"平日16:30から、なくなり次第終わり。「ミクスト」がおすすめ。Googleマップでは同じ名前の店が2つ出る（Indaburo通り／Lanza市場）。時間はIndaburo通りの「Pascuala」のもの（平日16〜19時、土日は休み）",s:['sick'],w:[[], [[16, 19]], [[16, 19]], [[16, 19]], [[16, 19]], [[16, 19]], []],pid:"ChIJw7x-SwAhX5ERPQrjoV1fd1c",im:"d:Api"},
+ {c:'lapaz',n:'Coroico in Sur',q:'Coroico in Sur, Calle Julio Patiño, La Paz, Bolivia',a:'Calle Julio Patiño',t:'ラパスのお昼ご飯',p:'2品で35〜50Bs',k:1,m:'「ラパスのお昼の決定版」という地元の声',s:['lunch']},
+ {c:'lapaz',n:'プラサ・リオシーニョの屋台',q:'Plaza Riosinho, La Paz, Bolivia',a:'サン・ペドロ地区',t:'フリカセ（豚肉の煮込み）',p:'20〜35Bs',k:1,m:'深夜の屋台',s:['late']},
+ {c:'lapaz',n:'バスターミナル近くのサンドイッチ・デ・レチョン',q:'Terminal De Buses Lapaz, Av. Perú, La Paz, Bolivia',pid:'ChIJF3hxXgogX5ERsgzLTu4JQBs',t:'豚の丸焼きのサンドイッチ',p:'20〜30Bs',k:1,m:'ターミナル近くの屋台（1サイトのみ）。ターミナルの周りは治安に注意',s:['airport','cheap'],im:"d:Sándwich de chola"},
+ {c:'uyuni',n:'Tika',q:'Tika Restaurante, Av. Potosí, Uyuni, Bolivia',w:[[[16,22]],[[16,22]],[[16,22]],[[16,22]],[[16,22]],[[16,22]],[[16,22]]],a:'Av. Potosí',t:'今風のボリビア料理',p:'1人80〜200Bs（約1,060〜2,660円・Googleマップの目安）',k:4,m:'TripAdvisorで町の1位。リャマ、マス、キヌア。「周りの3〜4倍高い」という声も。16時から',s:['group']},
+ {c:'uyuni',n:'Minuteman Revolutionary Pizza',q:'Minuteman Revolutionary Pizza, Av. Ferroviaria 60, Uyuni, Bolivia',w:[[[17.5,20.75]],[[17.75,20.75]],[],[[17.5,20.75]],[[17.5,20.75]],[[17.5,20.75]],[[17.5,20.75]]],a:'Hotel Toñitoの中（Av. Ferroviaria 60）',t:'窯で焼くピザ',p:'$7〜10（約1,120〜1,600円）',k:3,m:'TripAdvisorで2位。現金のみという口コミ',s:['group']},
+ {c:'uyuni',n:'Breakfast Nonis',q:'Breakfast Nonis, Uyuni, Bolivia',w:[[[5,14]],[[5,11.5]],[[5,14]],[[5,14]],[[5,14]],[[5,14]],[]],a:'ウユニ',t:'朝ごはんの店',p:'1人40〜60Bs（約530〜800円・Googleマップの目安）',k:2,m:'朝5時から。夜行バスを降りた朝に。土曜は休み',s:['morning','airport']},
+ {c:'uyuni',n:'中央市場',q:'Mercado Central, Uyuni, Bolivia',w:[[[6,20]],[[6,20]],[[6,20]],[[6,20]],[[6,20]],[[6,20]],[[6,20]]],a:'町の中心',t:'市場の食堂',p:'お昼$1.50〜2.50（約240〜400円）',k:3,m:'朝は10時前に。サルテーニャやアピ（紫トウモロコシの温かい飲み物）が1つ$0.50（約80円）ほど。「地元の家族と並んで食べられる、ウユニでいちばん安くていい食事」という声',s:['morning','cheap'],im:"d:Api"},
+ {c:'uyuni',n:'Hotaru',q:'Hotaru, Uyuni, Bolivia',w:[[],[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]]],a:'ウユニ',t:'日本食とファストフード',p:'1人40〜60Bs（約530〜800円・Googleマップの目安）',k:1,m:'アジアの味が恋しくなったら',s:['sick']},
+ {"c":"lima","n":"Pardos Chicken","q":"Pardos Chicken Benavides, Av. Alfredo Benavides 730, Miraflores","pid":"ChIJ5yRpbxzIBZERQ13SKLaNaUA","w":[[[12,22.75]],[[12,23.75]],[[12,23.75]],[[12,23.75]],[[12,23.75]],[[12,24.75]],[[12,24.75]]],"a":"Av. Alfredo Benavides 730, Miraflores","t":"ポヨ・ア・ラ・ブラサ（炭火焼きチキン）","p":"1/4羽とポテト・サラダで約S/30〜40（約1,400〜1,900円）","k":4,"m":"地元の人が「ペルーに来たら一度は」と勧める料理の大きなチェーン。Googleマップで4.4・7,129件","s":["group","late","cheap"],"nw":1,"im":"d:Pollo a la brasa"},
+ {"c":"lima","n":"El Pan de la Chola","q":"El Pan de La Chola, Av. Mariscal La Mar, Miraflores","pid":"ChIJG8xEWADJBZERAfEnLzKHdpA","a":"Av. Mariscal La Mar, Miraflores","t":"パン屋・カフェ（朝ごはん）","p":"PEN 20〜40（約930〜1,900円・Googleマップの目安）","k":5,"m":"リマのサワードウのパンを広めたと言われる店。朝ごはんや軽いお昼に。Googleマップで4.5・132件","s":["morning"],"nw":1,"w":[[[7,21]],[[7,21]],[[7,21]],[[7,21]],[[7,21]],[[7,21]],[[7,21]]]},
+ {"c":"lima","n":"Tanta（ラルコマール）","q":"Tanta, Mal. de la Reserva 610, Miraflores","pid":"ChIJiUuIsuG3BZERB-KjXPNFVPU","w":[[[9,23]],[[9,23]],[[9,23]],[[9,23]],[[9,23]],[[9,23]],[[9,23]]],"a":"Mal. de la Reserva 610, Miraflores（ラルコマール）","t":"ガストン・アクリオの気軽な店（ロモ・サルタードなど）","p":"1人S/40〜100（約1,870〜4,670円・Googleマップの目安）","k":1,"m":"海を見下ろすショッピングモール「ラルコマール」の中。Googleマップで4.3・6,500件","s":["group","lunch","morning"],"nw":1,"im":"d:Lomo saltado"},
+ {"c":"lima","n":"Panchita","q":"Panchita - Miraflores, C. 2 de Mayo 298, Miraflores","pid":"ChIJRY1ylxfIBZERqGq4nJw313s","a":"C. 2 de Mayo 298, Miraflores","t":"ペルーの郷土料理・アンティクーチョ","p":"1人S/60〜160（約2,800〜7,470円・Googleマップの目安）","k":2,"m":"Fodor’sの「おすすめ」。Airbnbで地元の人224人が勧めていて「ペルーのクリオージャ料理（家庭の郷土料理）ならここ」という声。Googleマップで4.6・14,524件","s":["group"],"nw":1,"w":[[[12, 18]], [[12, 23]], [[12, 23]], [[12, 23]], [[12, 23]], [[12, 23]], [[12, 23]]],"hs":"foodle（口コミをまとめたサイト）。TikTokの紹介では12〜18時とあり、情報が分かれる","od":"「Piqueo Doña Pancha」（郷土料理の少しずつ盛り合わせ）、アンティクーチョ（牛の心臓などの串焼き）、子豚のカリカリ焼き、アロス・コン・パト（鴨の炊き込みご飯）、デザートにピカロネス（サツマイモのドーナツ）（OpenTableの店の紹介）","fe":"薪の窯と、地元の人が夜遅くまでカクテルを飲むラウンジがある落ち着いた店（Fodor’s）","im":"d:Anticuchos"},
+ {"c":"lima","n":"Haití","q":"Haití Café - Bar - Restaurant, Diagonal 160, Miraflores","pid":"ChIJO4UTsxnIBZERdFabpl8g4Vo","w":[[[8,24]],[[8,24]],[[8,24]],[[8,24]],[[8,24]],[[8,25]],[[8,25]]],"a":"Diagonal 160, Miraflores","t":"カフェ・食堂（50年以上続く店）","p":"1人S/40〜80（約1,870〜3,730円・Googleマップの目安）","k":1,"m":"ミラフローレスの中心。朝から夜中まで開いている。Googleマップで4.4・4,442件","s":["morning","late"],"nw":1},
+ {"c":"iquitos","n":"Dawn on the Amazon Café","q":"Dawn On The Amazon Café, Mal. Maldonado 185, Iquitos","pid":"ChIJG285anAQ6pER--qj-ZjgED0","w":[[],[[7.5,22.5]],[[7.5,22.5]],[[7.5,22.5]],[[7.5,22.5]],[[7.5,22.5]],[[7.5,22.5]]],"a":"Mal. Maldonado 185, Iquitos","t":"カフェ（朝ごはん〜夕食）","p":"1人S/20〜40（約930〜1,870円・Googleマップの目安）","k":4,"m":"川沿いの遊歩道（マレコン）。英語が通じるという口コミ。Googleマップで4.3・817件","s":["morning","lunch"],"nw":1},
+ {"c":"iquitos","n":"Mishquina","q":"Mishquina, Jirón Próspero 501, Iquitos","pid":"ChIJt4RBYm4Q6pERKsT3AVgcsP4","w":[[],[[8,17.5]],[[8,17.5]],[[8,17.5]],[[8,17.5]],[[8,17.5]],[[8,17.5]]],"a":"Jirón Próspero 501, Iquitos","t":"アマゾンの郷土料理","p":"","k":1,"m":"「地元の料理ならここ」と書く旅行記事あり。Googleマップで4.3・161件","s":["lunch","cheap"],"nw":1,"im":"d:Tacacho con cecina"},
+ {"c":"iquitos","n":"Huasaí","q":"Huasaí Restaurant, Jirón Fitzcarrald 131, Iquitos","pid":"ChIJFyM9qnEQ6pERkmqjXov0mEM","w":[[[8,16]],[[8,16]],[[8,16]],[[8,16]],[[8,16]],[[8,16]],[]],"a":"Jirón Fitzcarrald 131, Iquitos","t":"アマゾンの郷土料理・定食","p":"1人S/20〜40（約930〜1,870円・Googleマップの目安）","k":1,"m":"Googleマップで4.3・607件","s":["lunch","cheap"],"nw":1,"im":"d:Tacacho con cecina"},
+ {"c":"iquitos","n":"Chatos Burger","q":"Chatos Burger, C. Samanez Ocampo 140, Iquitos","pid":"ChIJy-e1QXEQ6pERibvpLC5Ujo8","w":[[[0,24]],[[19,28]],[[19,28]],[[19,28]],[[19,28]],[[19,28]],[[19,24]]],"a":"C. Samanez Ocampo 140, Iquitos","t":"ハンバーガー（夜だけ）","p":"","k":1,"m":"夜中に食べられる店として紹介されている。Googleマップで3.8・173件","s":["late"],"nw":1},
+ {"c":"ollanta","n":"El Albergue（駅のレストラン）","q":"El Albergue Restaurant, Estación de Tren, Ollantaytambo","pid":"ChIJWYnUDG_qbZERaVi9wPbRl9w","a":"Estación de Tren, Ollantaytambo","t":"パチャマンカ（土の中で蒸し焼きにする料理）など","p":"1人S/40〜100（約1,870〜4,670円・Googleマップの目安）","k":3,"m":"駅の中のホテルのレストラン。パチャマンカは正午と14:30の1日2回（Fodor’s）。列車を待つ間に","s":["lunch","airport"],"nw":1,"w":[[[12,15],[18,21]],[[12,15],[18,21]],[[12,15],[18,21]],[[12,15],[18,21]],[[12,15],[18,21]],[[12,15],[18,21]],[[12,15],[18,21]]],"im":"d:Pachamanca"},
+ {"c":"ollanta","n":"Apu Verónica","q":"Apu Verónica Restaurante, C. La Convención s/n, Ollantaytambo","pid":"ChIJFe7ZyGvqbZER1mRV8Pj-lwg","a":"C. La Convención s/n, Ollantaytambo","t":"ペルー料理","p":"1人S/40〜60（約1,870〜2,800円・Googleマップの目安）","k":2,"m":"Googleマップで4.6・1,135件","s":["lunch","group"],"nw":1},
+ {"c":"aguas","n":"Chullos Peruvian Kitchen","q":"Chullos Peruvian Kitchen, Imperio de los Incas 612, Aguas Calientes","pid":"ChIJ21PRwoGbbZER7aQvWBdQwJ0","a":"Imperio de los Incas 612, Aguas Calientes","t":"ペルー料理・セビーチェ・ピザ","p":"1人S/40〜140（約1,870〜6,530円・Googleマップの目安）","k":2,"m":"Mapachoの隣。Googleマップで4.8・8,544件","s":["lunch","group"],"nw":1,"od":"アルパカの肉がおすすめという口コミ。ただし「1皿S/65（約3,030円）で肉は180g、高い」という声も","fe":"川が見える席がある。にぎやかで観光客向け。「ソファが汚れていた」という声も（口コミ）","im":"d:Alpaca"},
+ {"c":"aguas","n":"La Boulangerie de París","q":"La Boulangerie de París Machupicchu, Puente Gamarra Jr, Aguas Calientes","pid":"ChIJr8JwvYOabZERroB6i2fFjNI","w":[[[6,21.5]],[[6,21.5]],[[6,21.5]],[[6,21.5]],[[6,21.5]],[[6,21.5]],[[6,21.5]]],"a":"Puente Gamarra Jr, Aguas Calientes","t":"パン・クレープ・コーヒー","p":"1人S/20〜40（約930〜1,870円・Googleマップの目安）","k":2,"m":"朝6時から開く。Googleマップで4.1・639件","s":["morning","airport"],"nw":1},
+ {"c":"aguas","n":"Full House","q":"Full House Machupicchu Restaurant, Imperio de los Incas 620, Aguas Calientes","pid":"ChIJcyKQfYSabZERWX6KQKNVnOg","w":[[[10,21]],[[10,21]],[[10,21]],[[10,21]],[[10,21]],[[10,21]],[[10,21]]],"a":"Imperio de los Incas 620, Aguas Calientes","t":"ペルー料理","p":"1人S/40〜120（約1,870〜5,600円・Googleマップの目安）","k":1,"m":"Googleマップで4.8・6,390件","s":["lunch","group"],"nw":1},
+ {"c":"cusco","n":"Jack's Café","q":"Jack's Café, Ruinas 493, Cusco","pid":"ChIJ-_H023LWbZERIv3LliIyGRo","w":[[[7,22.5]],[[7,22.5]],[[7,22.5]],[[7,22.5]],[[7,22.5]],null,[[7,22.5]]],"a":"Ruinas 493, Cusco（サン・ブラスの入口）","t":"朝ごはん（パンケーキ・卵料理）と洋食","p":"1人S/40〜60（約1,870〜2,800円・Googleマップの目安）","k":5,"m":"一日中朝ごはんが食べられる。人気で待つことも。スープもある。Googleマップで4.6・3,654件","s":["morning","sick"],"nw":1},
+ {"c":"cusco","n":"Morena Peruvian Kitchen","q":"Morena Peruvian Kitchen, Portal Harinas 181","pid":"ChIJy3uWwHPWbZERICgazBw9xPo","w":[[[12,23]],[[12,23]],[[12,23]],[[12,23]],[[12,23]],[[12,23]],[[12,23]]],"a":"Portal Harinas 181（アルマス広場）, Cusco","t":"今風のペルー料理","p":"1人S/60〜160（約2,800〜7,470円・Googleマップの目安）","k":2,"m":"アルマス広場に面している。Googleマップで4.7・4,233件","s":["group","lunch"],"nw":1},
+ {"c":"cusco","n":"Calle del Medio","q":"Calle del Medio Restaurante Bar, Del Medio 113","pid":"ChIJ7XoPhXPWbZER1s3RxfBBU9U","w":[[[12,23]],[[12,23]],[[12,23]],[[12,23]],[[12,23]],[[12,23]],[[12,23]]],"a":"Del Medio 113（アルマス広場）, Cusco","t":"ペルー料理・バー","p":"1人S/40〜60（約1,870〜2,800円・Googleマップの目安）","k":2,"m":"バルコニーからアルマス広場が見える。Googleマップで4.7・1,210件","s":["group"],"nw":1},
+ {"c":"cusco","n":"Carpe Diem","q":"Carpe Diem Cucina Italiana, C. Plateros 361, Cusco","pid":"ChIJVX3lwHPWbZER8VfJBudG_v8","a":"C. Plateros 361, Cusco","t":"イタリア料理・ピザ","p":"1人S/40〜140（約1,870〜6,530円・Googleマップの目安）","k":1,"m":"Googleマップで4.8・5,938件","s":["group","sick"],"nw":1,"w":[[[12, 22.5]], [[12, 22.5]], [[12, 22.5]], [[12, 22.5]], [[12, 22.5]], [[12, 22.5]], [[12, 22.5]]],"hs":"Trip.com（12:00〜22:30）","od":"手作りのパスタとピザ。メインはS/35〜60（約1,630〜2,800円）くらいという記事（Rexby）。チップは現金だけという口コミ","fe":"2階の店。「クスコにいる感じがしない」という口コミ"},
+ {"c":"cusco","n":"La Valeriana","q":"La Valeriana BakeShop - Portal Espinar, Portal Espinar, Cusco","pid":"ChIJRarFHGPXbZERsRlTLmZ-Hfc","a":"Portal Espinar, Cusco","t":"パン屋・カフェ","p":"1人S/20〜40（約930〜1,870円・Googleマップの目安）","k":1,"m":"","s":["morning","cheap"],"nw":1,"w":[[[8,20]],[[8,20]],[[8,20]],[[8,20]],[[8,20]],[[8,20]],[[8,20]]]},
+ {"c":"lapaz","n":"Higher Ground","q":"Higher Ground, Tarija 229, La Paz","pid":"ChIJ9-PUSnEgX5ER7et81uQ_aSs","a":"Tarija 229, La Paz","t":"カフェ（朝ごはん・お昼）","p":"メイン1品50〜70Bs（約670〜930円・口コミ）","k":2,"m":"「ラパスで一番の朝ごはん・お昼」という口コミ。Googleマップで4.6・679件","s":["morning","lunch"],"nw":1,"fe":"オーストラリア人の店。街が見える席と、アートっぽい内装（InstaHop・Enjoy Travel）"},
+ {"c":"lapaz","n":"Typica Café","q":"Typica Café Centro, La Paz","pid":"ChIJlyNcD8ohX5ERT86KnUK_y5k","a":"La Paz（中心部の店）","t":"コーヒー","p":"1人40〜60Bs（約530〜800円・Googleマップの目安）","k":3,"m":"Gustuの元シェフが好きなコーヒーの店として挙げている。ラパスに何店かある","s":["morning"],"nw":1,"w":[[[7.5,22]],[[7.5,22]],[[7.5,22]],[[7.5,22]],[[7.5,22]],[[7.5,22]],[[7.5,22]]]},
+ {"c":"lapaz","n":"Hb Bronze Coffeebar","q":"Hb Bronze Coffeebar, Plaza Tomas Frias 1570, La Paz","pid":"ChIJAaJ4Im4gX5ERHL3PRVd9F1M","a":"Plaza Tomas Frias 1570, La Paz","t":"カフェ・ボリビア料理","p":"1人60〜120Bs（約800〜1,600円・Googleマップの目安）","k":2,"m":"朝・昼・夜やっている。Googleマップで4.6・1,425件","s":["morning","lunch"],"nw":1},
+ {"c":"uyuni","n":"The Hot Spot","q":"The Hot Spot Uyuni, Calle Colón #687","pid":"ChIJC-XZ1DO7_5MRbABRx7tRF3M","w":[[[17.5,21.5]],[],[[17.5,21]],[[17.5,21.5]],[[17.5,21.5]],[[17.5,21.5]],[[17.5,21.5]]],"a":"Calle Colón #687（Santa CruzとColombiaの間）, Uyuni","t":"ボリビア料理","p":"","k":2,"m":"「ウユニで一番おいしかった」という口コミが多い。Googleマップで4.8・342件","s":["group"],"nw":1},
+ {"c":"uyuni","n":"Llama Café","q":"LLAMA CAFE, Av. Colón esquina, Uyuni","pid":"ChIJgV8KVkG7_5MRwzmk59SVdW4","w":[[[16,20.75]],[[7.83,11],[14,20.5]],[[7,11.5],[14,20.75]],[[7.17,11.5],[14,20.75]],[[7.17,11.5],[14,20.75]],[[7.83,11.5],[14,20.5]],[[7,11.5]]],"a":"Av. Colón esquina, Uyuni","t":"カフェ・ベジタリアン","p":"1人20〜40Bs（約270〜530円・Googleマップの目安）","k":3,"m":"コーヒーがおいしいという口コミ。お昼の時間は閉まる。Googleマップで4.8・843件","s":["morning","sick"],"nw":1},
+ {"c":"uyuni","n":"Donna Isabella","q":"Donna Isabella, Av. Santa Cruz, Uyuni","pid":"ChIJjRsxz9m6_5MRGX_pDupvO-c","w":[[[18,22]],[[18,22]],[[18,22]],[[18,22]],[[18,22]],[[18,22]],[[18,22]]],"a":"Av. Santa Cruz, Uyuni","t":"ピザ・イタリア料理","p":"1人60〜180Bs（約800〜2,390円・Googleマップの目安）","k":2,"m":"Googleマップで4.2・143件","s":["group"],"nw":1},
+ {"c":"uyuni","n":"Kactus","q":"Kactus Restaurant, Av. Bolívar, Uyuni","pid":"ChIJsyPH69i6_5MR-r7LQhhrBNM","w":[[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]],[[7,22]]],"a":"Av. Bolívar, Uyuni","t":"ボリビア料理","p":"1人40〜100Bs（約530〜1,330円・Googleマップの目安）","k":1,"m":"朝7時から夜まで開いている。Googleマップで4.2・872件","s":["morning","lunch","group"],"nw":1},
+ {"c":"lima","n":"Café Tostado","q":"Café Tostado, Av. Nicolás de Piérola 222, Barranco","pid":"ChIJiR0scPC3BZERB0wZ9xYz3W0","w":[[[12,17]],[[12,17]],[[12,17]],[[12,17]],[[12,17]],[[12,17]],[[12,17]]],"a":"Av. Nicolás de Piérola 222, Barranco","t":"日替わりの家庭料理（曜日ごとに1品）","p":"1人S/20〜60（約930〜2,800円・Googleマップの目安）","k":1,"m":"古いガレージを使った店。Airbnbで地元の人18人が勧めていて「曜日ごとにメニューが決まっている。家庭の味」という声。Googleマップで4.4・485件","s":["lunch","group"],"nw":1,"od":"その曜日の1品。サンコチャード（肉と野菜の煮込み）が有名という声（Airbnbの地元の人）","fe":"古いガレージを使った店（Airbnbの地元の人）"},
+ {"c":"cusco","n":"La Cusqueñita","q":"La Cusqueñita, Centenario 800, Cusco","pid":"ChIJNQhhgQrWbZERgY3Xe7ugvYk","w":[[[11,17]],[[11,17]],[[11,17]],[[11,17]],[[11,17]],[[11,17]],[[11,17]]],"a":"Centenario 800, Cusco","t":"クスコの郷土料理（ピカンテリア）","p":"1人S/40〜60（約1,870〜2,800円・Googleマップの目安）","k":2,"m":"地元の人が通う店として紹介されている（The Planet D）。Airbnbで地元の人44人が勧めていて「1皿がとても大きいので分けて」「ショーがある」という声。昼の店（17時まで）。Googleマップで4.1・4,424件","s":["lunch","group"],"nw":1,"od":"チリウチュ（クスコのお祭りの冷たい盛り合わせ。クスコで一番伝統的な料理と紹介されている）。1皿が大きいので分ける（Xtreme Foodies・Airbnbの地元の人）","fe":"素朴な店で、地元の人が多い。ショーがある（The Planet D・Airbnbの地元の人）","im":"d:Chiriuchu"},
+ {"c":"cusco","n":"サン・ブラス市場","q":"Mercado San Blas, C. Tandapata, Cusco","pid":"ChIJdZy39AzWbZEROMo8SD6Al88","w":[[[6,16]],[[6,16]],[[6,16]],[[6,16]],[[6,16]],[[6,16]],[[6,16]]],"a":"C. Tandapata, San Blas, Cusco","t":"市場の食堂（朝ごはん・昼ごはん）","p":"1食S/5くらい（約230円・Intrepidの記事）","k":2,"m":"サン・ペドロ市場より小さくて落ち着いている、地元の人が朝と昼に来る、という声（Intrepid）。営業時間は毎日6〜16時という記事の情報（Googleマップには時間が出ていなかった）","s":["morning","cheap","lunch"],"nw":1,"fe":"サン・ペドロ市場より小さくて落ち着いている。地元の人が朝と昼に来る（Intrepid）"},
+ {"c":"lapaz","n":"Tía Gladys","q":"Tia Gladys, Av. Illampu, La Paz","pid":"ChIJZya6MXQgX5ERDuwYxe17iWY","w":[[[6,22]],[[6,22]],[[6,22]],[[6,22]],[[6,22]],[[6,22]],[[6,22]]],"a":"Av. Illampu（宿と同じ通り）","t":"サルテーニャ（汁気の多いボリビアのパイ）","p":"1人40〜60Bs（約530〜800円・Googleマップの目安）","k":1,"m":"TasteAtlasで料理評論家4人が勧めている店。「中の汁が多いので気をつけて食べて」という声。宿と同じイヤンプ通り。Googleマップで4.1・276件","s":["morning","cheap"],"nw":1,"od":"サルテーニャ（中に肉と汁が入ったパイ）。汁がこぼれるので気をつけて食べる","fe":"宿と同じイヤンプ通りの小さなサルテーニャの店。店のおばさんが話し好きという声（TasteAtlas）","im":"d:Salteña"}
+];
+
+const ACTS=[
+{c:'lima',n:'噴水公園（Circuito Mágico del Agua）',t:'13の噴水と、夜の光と水のショー',dt:'1.5時間',d:1.5,p:'S/5（約233円）',h:'15:00〜22:00。ショーは19:15・20:15・21:10',o:[15,22],q:'Circuito Mágico del Agua, Lima',m:'2026年の記事では月曜も開いている。行く前に確認',g:['night','easy']},
+{c:'lima',n:'パラグライダー（ミラフローレス）',t:'海の崖の上をパイロットと2人乗りで飛ぶ',dt:'15分（待ち時間あり）',d:1,p:'S/180（約8,400円）',h:'毎日9:00〜16:30ごろ（天気しだい）',o:[9,16.5],q:'Parapente Miraflores, Parque Raimondi, Lima',m:'体重130kgまで。風で飛べない日もある',g:['day','thrill']},
+{c:'lima',n:'サーフィン体験（マカハ海岸）',t:'ケネディ公園から坂を下りた海岸で初心者レッスン',dt:'1.5〜2時間',d:2,p:'約$13〜45（約2,080〜7,200円）',h:'スクールによる（時間は予約時に決まる）',q:'Playa Makaha, Miraflores, Lima',m:'ウェットスーツと板は料金に入っている',g:['day','thrill']},
+{c:'lima',n:'ラルコ博物館',t:'古代ペルーの土器や金の飾り。リマの観光で口コミ1位',dt:'1〜2時間（じっくりなら2〜3時間）',d:1.5,p:'約$21（約3,360円）',h:'毎日9:00〜19:00',o:[9,19],q:'Museo Larco, Pueblo Libre, Lima',m:'ミラフローレスから少し離れたプエブロ・リブレにある。中にカフェ',g:['rain','easy']},
+{c:'lima',n:'ワカ・プクヤーナ',t:'ミラフローレスの真ん中にある、レンガのピラミッド遺跡',dt:'1時間',d:1,p:'S/15（約700円）',h:'水〜月 9:00〜17:00（火曜は休み）',o:[9,17],cl:[2],q:'Huaca Pucllana, Miraflores, Lima',m:'遺跡の中にレストランがある。夜の見学もある（夜の時間は公式に載っていなかった）。Redditの「リマ1日コース」でも定番',g:['easy']},
+{c:'lima',n:'バランコの夜',t:'1937年からの飲み屋「Juanito」と、ペーニャ（生演奏）「La Oficina」',dt:'1〜3時間',d:2,p:'お酒代（ビール1本数ソル〜）',h:'Juanitoは夜2:30まで。La Oficinaの演奏は金・土21:30〜1:30',o:[18,26.5],q:'Juanito de Barranco, Lima',m:'2/27（土）の夜に合う',g:['night']},
+{c:'iquitos',n:'マレコン（川沿いの遊歩道）',t:'アマゾン川の支流沿いの遊歩道を散歩',dt:'1時間',d:1,p:'無料',h:'19:00ごろからにぎわい、23:00ごろまで人が多い',o:[17,23],q:'Malecón Tarapacá, Iquitos',m:'夕方17〜19時の夕焼けの時間がいちばんいいという声。暗くなったら移動はモトタクシーで',g:['night','free','easy']},
+{c:'iquitos',n:'アマゾン先住民文化博物館',t:'アマゾンの先住民の衣装・羽根飾り・道具の展示',dt:'1時間',d:1,p:'S/10（約470円・現金だけ）',h:'毎日8:00〜20:00という記事と、日曜9:00〜18:00というサイトがある',q:'Museo de Culturas Indígenas Amazónicas, Malecón Tarapacá 332, Iquitos',m:'マレコン沿い。入口が分かりにくいという口コミ。トイレが使えなかったという声も',g:['rain','easy']},
+{c:'iquitos',n:'ベレン市場',t:'魚・果物・薬草・焼いた幼虫まで並ぶ市場',dt:'1〜2時間',d:1.5,p:'ガイド付きは$44〜82（約7,000〜13,000円）',h:'朝5:00〜10:00ごろ',o:[5,10],q:'Mercado de Belén, Iquitos',m:'スリが多いのでガイド付きがすすめられている',g:['day']},
+{c:'iquitos',n:'ピルピントゥワシ（蝶の園と動物保護）',t:'蝶の飼育と、保護したサルやジャガーの施設',dt:'3時間',d:3,p:'入場料は公式に確認できず（ツアーなら1人S/119〜・約5,550円〜）',h:'9:00〜15:00（trip.com）',o:[9,15],q:'Pilpintuwasi Butterfly Farm, Padre Cocha',m:'イキトスの北のベジャビスタ・ナナイ港から船でパドレ・コチャ村へ。今の日程（2/16は15:30着、2/18はツアー後）だと時間が合わない',g:['day']},
+{c:'ollanta',n:'オリャンタイタンボ遺跡',t:'段々畑の要塞の遺跡。町の広場から歩いてすぐ',dt:'1.5〜2時間',d:1.5,p:'部分チケット S/70（約3,270円・聖なる谷の4か所、2日有効）',h:'7:00〜17:00',o:[7,17],q:'Ollantaytambo Archaeological Site',m:'遺跡だけの券はない。2/19の列車（15:37）までに',g:['day']},
+{c:'aguas',n:'マンドール庭園と滝',t:'線路沿いを約50分歩いた先の庭園と滝。鳥や蘭',dt:'2〜3時間',d:2.5,p:'S/10（約470円・現金だけ）',h:'開いている時間は公式に載っていなかった（明るいうちに）',q:'Mandor, Aguas Calientes',m:'虫よけ・水・歩きやすい靴。帰り道の小屋でビールと揚げパンを売っていたという口コミ。鳥（アンデスイワドリ）を見に来る人も',g:['day']},
+{c:'aguas',n:'マチュピチュ遺跡博物館',t:'発掘の成果やインカの建て方の展示（英語の説明あり）',dt:'1時間',d:1,p:'S/22（約1,030円）',h:'9:00〜16:30',o:[9,16.5],q:'Museo de Sitio Manuel Chávez Ballón',m:'町から約2km、遺跡へのバス道の下の入口近く',g:['rain','easy']},
+{c:'aguas',n:'温泉（Baños Termales）',t:'町の奥の温泉プール',dt:'1〜2時間',d:1.5,p:'S/20（約930円）、タオルを借りるとS/5（約230円）',h:'5:00〜20:00',o:[5,20],q:'Baños Termales, Aguas Calientes',m:'水着・タオル・サンダルを持っていく。混むので朝いちばんか夕方がいいという声。メインの道でなく川沿いの道を歩くと景色がいい。「設備は古い」という厳しい口コミもある',g:['easy','rain']},
+{c:'aguas',n:'蝶の園（Mariposario）',t:'プエンテ・ルイナス近くの蝶の保護園',dt:'1〜2時間',d:1,p:'S/10（約470円）',h:'毎日8:00〜15:00または18:00（季節による）',o:[8,15],q:'Mariposario de Machu Picchu',m:'蝶が元気なのは朝8〜12時という案内',g:['easy']},
+{c:'aguas',n:'プトゥクシ山',t:'マチュピチュの向かいの岩山',dt:'往復2〜3時間（開いていれば）',d:3,p:'無料（開いていれば）',h:'閉鎖中の情報あり',q:'Putucusi, Aguas Calientes',m:'2025年9月の記事（Inkayni）では「閉鎖中」。登れない前提で',g:['closed']},
+{c:'cusco',n:'民族舞踊のショー（Centro Qosqo de Arte Nativo）',t:'クスコ地方の踊りと音楽を毎晩上演',dt:'1時間ちょっと',d:1.5,p:'クスコ観光チケット（全部入り）に入っているという口コミ',h:'毎晩 19:00ごろ〜20:15ごろ（記事により18:00〜）',o:[18,19.5],q:'Centro Qosqo de Arte Nativo, Av. El Sol 872, Cusco',m:'2/21（日）の夜に合う',g:['night','easy','rain']},
+{c:'cusco',n:'Ukukus（ライブバー）',t:'アルマス広場すぐ。毎晩生演奏',dt:'1〜3時間',d:2,p:'23時以降は入場料S/20（約930円）',h:'夜',o:[20,27],q:'Ukukus Bar, Cusco',m:'標高3,400m。この夜はお酒を控えめに',g:['night']},
+{c:'cusco',n:'コリカンチャ（太陽の神殿）',t:'インカの神殿の石組みの上に建った教会',dt:'1〜2時間',d:1,p:'S/15〜20（約700〜930円・サイトにより違う）',h:'月〜土 8:30〜17:30、日 14:00〜17:00',o:[8.5,17.5],q:'Qorikancha, Cusco',m:'2/22（月）の朝、空港へ行く前（10時半ごろ）に入れる。中は写真禁止という声も',g:['rain','easy']},
+{c:'cusco',n:'サン・ペドロ市場',t:'ジュースの屋台、パン、食堂',dt:'1時間',d:1,p:'ジュース・朝ごはんは安い（値段は店による）',h:'6:30〜16:00（土は18:00）',o:[6.5,16],q:'Mercado Central de San Pedro, Cusco',m:'',g:['easy']},
+{c:'lapaz',n:'テレフェリコ（ロープウェイ）',t:'10路線。赤い線は崖の上のエル・アルトまで一気に上がる',dt:'1路線10分前後',d:0.5,p:'最初の1路線 3Bs（約40円）、乗り換えると2Bs（約27円）',h:'だいたい6:30〜22:30（銀の線の2024年の時刻。路線によって違う）',o:[6.5,22.5],q:'Estación Central Teleférico Línea Roja, La Paz',m:'黄色い線は魔女市場のあたりの上を通る。「着いた日は高山病に気をつけて、慣れてから乗ると景色を楽しめる」という声。赤い線で上がった先のエル・アルトの大市場は木・日だけで、今の日程（2/23火・2/27土）では見られない',g:['easy','free']},
+{c:'lapaz',n:'キリキリ展望台',t:'街を360度見渡せる丘の上の展望台',dt:'30分〜1時間',d:1,p:'無料',h:'時間の決まりは見つからなかった（明るいうちに）',q:'Mirador Killi Killi, La Paz',m:'',g:['free','easy']},
+{c:'lapaz',n:'ハエン通り',t:'色とりどりの植民地時代の家が並ぶ石畳の通り。小さな博物館が4つ',dt:'1〜2時間',d:1,p:'4つの博物館の共通券 4Bs（約53円・Lonely Planetの情報。古い可能性あり）',h:'火〜金 9:00〜12:30、14:30〜19:00／土・日 9:00〜13:00（月曜は休み）',o:[9,19],cl:[1],q:'Calle Jaén, La Paz',m:'博物館は金の博物館、太平洋戦争の博物館、ムリーリョの家、風俗博物館。券は風俗博物館（Museo Costumbrista）で買う。2/22（月）は休み、2/23（火）は開いている',g:['easy','rain']},
+{c:'lapaz',n:'サン・フランシスコ教会と博物館',t:'1548年創建の教会。中の博物館から塔に上がれる',dt:'1〜2時間',d:1,p:'約$5（約800円・Bsで払う）',h:'朝10:00から（閉まる時間は確認できず）',q:'Museo San Francisco, La Paz',m:'屋根に上がると広場と街が見渡せる',g:['easy','rain']},
+{c:'lapaz',n:'魔女市場',t:'お守りや薬草、リャマの赤ちゃんのミイラまで売る市場',dt:'30分',d:0.5,p:'無料',h:'昼間（店ごとに違う）',q:'Mercado de las Brujas, La Paz',m:'宿（Illampu）から歩いてすぐ。「呪術師に失礼な態度をとると呪われるかも」と冗談まじりに書く案内もある。写真は一声かけてから',g:['free','easy']},
+{c:'lapaz',n:'エル・アルトの大市場（16 de Julio）',t:'南米で最大級といわれる路上市場。赤い線のテレフェリコで上がった先',dt:'2〜3時間',d:2.5,p:'テレフェリコ代だけ（3Bs・約40円）',h:'木・日だけ（時間は確認できず）',cl:[1,2,3,5,6],q:'Feria 16 de Julio, El Alto',m:'今の日程（2/22月・2/23火・2/27土）では見られない。スリに注意',g:['day']},
+{c:'lapaz',n:'月の谷',t:'粘土が削られてできた奇岩の谷',dt:'中は1時間ほど（街から車で約40分）',d:2.5,p:'15Bs（約200円）という口コミと、20Bs（約270円）とするツアー会社がある',h:'時間は確認できず（朝が空いているという口コミ）',q:'Valle de la Luna, La Paz',m:'帰りの乗り合いバスがなかなか来ずUberを呼んだという口コミ。中に食べ物はない。Lonely Planetには「中でも強盗の報告がある」とある',g:['day']},
+{c:'lapaz',n:'チョリータ・レスリング',t:'民族衣装の女性たちのプロレス',dt:'15:30〜20:00ごろ（送迎付きツアー）',d:4.5,p:'$15〜25（約2,400〜4,000円）',h:'火・木（エル・アルトの会場）',o:[15.5,16],cl:[0,1,3,5,6],q:'Cholitas Wrestling, El Alto',m:'2/23（火）に合う。夜行バスが21:15なので荷物は先にまとめておく。「客は観光客ばかりだった」という声もある',g:['night']},
+{c:'lapaz',n:'ビルから懸垂下降（Urban Rush）',t:'17階建てのホテル・プレジデンテの屋上からロープで降りる',dt:'1時間',d:1,p:'1回 150Bs（約2,000円）、2回で200Bs（約2,660円）、追加1回70Bs（約930円）',h:'金・土 12:00〜18:00は確認できた（ほかの曜日は不明）',o:[12,18],q:'Urban Rush Bolivia, Hotel Presidente, La Paz',m:'18歳以上。スーパーマンなどの衣装を着て降りられる。2/23（火）にやっているかは要問い合わせ',g:['thrill']},
+{c:'uyuni',n:'列車の墓場',t:'町はずれに古い機関車が並ぶ',dt:'1〜1.5時間（歩いて片道30分）',d:1.5,p:'歩いて行けば無料',h:'いつでも見られる（屋外）',q:'Cementerio de Trenes, Uyuni',m:'ツアーの団体が来る前の朝が空いている',g:['free','day']},
+{c:'uyuni',n:'コルチャニ（塩の村）',t:'塩づくりの村と「リャマと塩の博物館」。お土産',dt:'30分〜1時間（ツアーの立ち寄り）',d:2,p:'博物館の入場料はツアーに含まれないことが多い（金額は確認できず）',h:'',q:'Colchani, Bolivia',m:'塩湖ツアーの途中で寄ることが多い',g:['day']},
+{c:'uyuni',n:'星空・朝日のツアー',t:'夜中に出て、塩湖で星と朝日を見る',dt:'朝日ツアーは12〜3月は4:00迎え〜8:00ごろ戻り（Civitatis）',d:4,p:'グループで約$45（約7,200円）から、望遠鏡付きは$130（約20,800円）から、貸し切りは$200（約32,000円）前後',h:'朝日コースは夜中から、夕日＋星コースは15:00〜16:30発',q:'Salar de Uyuni',m:'2/25の予備日に、前の日の天気が悪かったときの候補',g:['night']},
+{c:'uyuni',n:'プラカヨ（古い鉱山と機関車の町）',t:'ボリビアに最初に来た機関車が残る町',dt:'2時間45分（個人ツアー）',d:3,p:'個人ツアー 約$174（約27,840円）',h:'ツアーの時間による',q:'Pulacayo, Bolivia',m:'高い。行くなら予備日に',g:['day']}
+];
+
+const SCN={all:'全部',morning:'朝ごはん',lunch:'お昼',cheap:'安く',group:'6人で夕食',late:'深夜',airport:'移動の前',sick:'体調が悪い時'};
+function sceneNow(){const nx=EVENTS.find(e=>e.t>now);if(phase==='during'&&nx&&/air|train|bus/.test(nx.it.k)&&nx.t-now<4*36e5)return 'airport';const h=now.getHours();return h>=5&&h<10?'morning':h<15&&h>=10?'lunch':h>=15&&h<17?'cheap':h>=17&&h<22?'group':'late'}
+let fc='all',fs='all',fq='',autoOn=false;
+function timeScene(){const h=now.getHours();return h>=5&&h<10?'morning':h<15&&h>=10?'lunch':h>=15&&h<17?'cheap':h>=17&&h<22?'group':'late'}
+/* 営業時間が分かっている店：今開いているか（分からない店は null） */
+function openAt(x,dt){const hr=dt.getHours()+dt.getMinutes()/60,wd=dt.getDay();if(x.w){const td=x.w[wd],yd=x.w[(wd+6)%7];if(yd&&yd.some(([a,b])=>b>24&&hr+24<b))return true;if(!td)return null;return td.some(([a,b])=>hr>=a&&hr<b)}if(!x.h)return null;let h2=hr;const [a,b]=x.h;if(b&&b>24&&h2<5)h2+=24;if(a!==null&&h2<a)return false;if(b!==null&&h2>=b)return false;return true}
+function openNow(x){return openAt(x,now)}
+const WDJ=['日','月','火','水','木','金','土'];
+const hm=v=>{v=v>=24?v-24:v;const h=Math.floor(v),m=Math.round((v-h)*60);return h+':'+String(m).padStart(2,'0')};
+const segTxt=s=>!s?'?':!s.length?'休み':s.map(([a,b])=>a===0&&b===24?'24時間':hm(a)+'〜'+hm(b)).join('、');
+function weekTxt(w){const ord=[1,2,3,4,5,6,0],g=[];ord.forEach(d=>{const t=segTxt(w[d]);const l=g[g.length-1];if(l&&l.t===t)l.e=d;else g.push({s:d,e:d,t})});return g.map(x=>(x.s===x.e?WDJ[x.s]:WDJ[x.s]+'〜'+WDJ[x.e])+' '+x.t).join('／')}
+function hoursLine(s){if(!s.w)return '';let h='';if(phase==='during'){h='<b>今日（'+WDJ[now.getDay()]+'）</b> '+esc(segTxt(s.w[now.getDay()]))+'　'}const off=DAYS.filter(x=>(x.c===s.c||x.c0===s.c)&&s.w[pd(x.d).getDay()]&&!s.w[pd(x.d).getDay()].length&&!(phase==='during'&&x.d<tk)).map(x=>dayLabel(x)+'（'+WDJ[pd(x.d).getDay()]+'）');return '<div class="hrs">'+ic('clock')+'<span>'+h+'<span class="muted">'+esc(weekTxt(s.w))+'</span>'+(off.length?'<br><span class="off">'+esc(off.join('・'))+'は休み</span>':'')+'</span></div>'}
+function autoScene(c){for(const sc of [sceneNow(),timeScene()]){if(SHOPS.some(x=>x.c===c&&x.s.includes(sc)&&openNow(x)!==false))return sc}return 'all'}
+function setAuto(){const c=cityNow();fc=inTrip(c)?c:'all';autoOn=true;fs=fc==='all'?'all':autoScene(fc)}
+function renderShops(){
+  $('fcity').innerHTML=FC.map(v=>'<button class="chip" type="button" data-fc="'+v+'" aria-pressed="'+(v===fc)+'">'+esc(v==='all'?'全部の町':CITY[v].n.replace('アグアスカリエンテス','マチュピチュ村'))+'</button>').join('');
+  $('fscene').innerHTML=Object.keys(SCN).map(v=>'<button class="chip" type="button" data-fs="'+v+'" aria-pressed="'+(v===fs)+'">'+esc(SCN[v])+'</button>').join('');
+  const a=$('auto');if(autoOn){a.hidden=false;a.innerHTML=ic('info')+'<span>今に合わせて表示：'+esc((fc==='all'?'全部の町':CITY[fc].n)+'・'+SCN[fs])+'</span><button type="button" id="autooff">解除</button>'}else a.hidden=true;
+  const q=fq.trim().toLowerCase();
+  let list=SHOPS.filter(s=>(fc==='all'||s.c===fc)&&(fs==='all'||s.s.includes(fs))&&(!q||(s.n+s.a+s.t+s.m+(s.od||'')+CITY[s.c].n).toLowerCase().includes(q)));
+  if(autoOn)list=list.filter(x=>openNow(x)!==false);
+  if(fc!=='all')list=list.slice().sort((a,b)=>b.k-a.k);
+  $('shops').innerHTML=(list.length?'<p class="ph-note" style="margin:4px 2px 8px">「お店の写真」を押すとGoogleマップが開き、いちばん上に店の中や料理の写真が並んでいます。</p>':'')+(list.length?list.map(s=>{const k=Math.min(5,s.k);return '<article class="shop">'+shopPic(s)+'<div class="top"><span class="n" data-det="'+SHOPS.indexOf(s)+'" role="button" tabindex="0">'+esc(s.n)+'</span><span class="stars" title="勧めていたサイトの数 '+s.k+'">'+Array.from({length:5},(_,i)=>'<i class="'+(i<k?'on':'')+'"></i>').join('')+'<span class="num">&nbsp;'+s.k+'</span></span></div>'+
+   '<div class="t">'+esc(s.t)+(phase==='during'&&openNow(s)===false?' <span class="badge b-no">今は閉まっている時間</span>':'')+'</div>'+(s.p?'<span class="p">'+esc(s.p)+'</span>':'')+(s.m?'<div class="m">'+esc(s.m)+'</div>':'')+(s.fe?'<div class="fe"><b>雰囲気</b> '+esc(s.fe)+'</div>':'')+(s.od?'<div class="od"><b>頼むなら</b> '+esc(s.od)+'</div>':'')+'<div class="a">'+ic('pin')+' '+esc(CITY[s.c].n)+'・'+esc(s.a)+'</div>'+hoursLine(s)+
+   '<div class="acts"><a class="btn pri" href="'+gmap(s.q||(s.n+', '+CITY[s.c].es+', '+CITY[s.c].cc),s.pid)+'" target="_blank" rel="noopener">'+ic('food')+'お店の写真</a><a class="btn" href="'+gimg(s.n+' '+CITY[s.c].es)+'" target="_blank" rel="noopener">料理の写真</a><button class="btn" type="button" data-det="'+SHOPS.indexOf(s)+'">くわしく</button></div></article>'}).join(''):'<div class="empty">この条件の店はありません。<br><button class="btn" type="button" id="loosen" style="margin-top:10px">場面を「全部」にする</button></div>');
+  if(list.length)$('shops').insertAdjacentHTML('beforeend','<p class="note">時計マークの営業時間は、ほとんどがGoogleマップの情報（2026年12月に確認）。Googleマップに出ていない店はほかのサイトの情報で、「くわしく」に出どころを書いています。祝日などで変わることがあります。</p>');
+  document.querySelectorAll('#fcity [aria-pressed=true],#fscene [aria-pressed=true]').forEach(b=>{const r=b.parentElement;r.scrollLeft=b.offsetLeft-r.offsetLeft-16});
+}
+
+
+
+/* ---------- 困った時 ---------- */
+const TRB=[
+['お腹がすいた','今いる町で、今開いている店を出します。',[['今開いている店','data-food="now"']]],
+['6人で入れる店がない','6人で夕食に向く店だけにしぼれます。',[['6人で夕食','data-fs2="group"']]],
+['夜遅くてお店がない','遅くまで開いている店だけにしぼれます。',[['深夜','data-fs2="late"']]],
+['メニューが読めない・何を頼めばいい','料理名の意味と、店ごとの「頼むなら」を見られます。料理名は押すと大きく出るので、指さして頼めます。',[['メニューの読み方','data-jump="menu"']]],
+['お腹をこわした・体調が悪い','水道水は飲まない。高山病は着いて6〜12時間で頭痛や吐き気。重いときは低い所へ下りる。病院の電話も下にあります。',[['体にやさしい店','data-fs2="sick"'],['病院','data-jump="sos"'],['体調の注意','data-jump="care"']]],
+['空き時間ができた','次の予定までに行けて、今開いているものを出します。',[['スキマ時間','data-play="now"']]],
+['雨で予定がつぶれた','雨でも行ける所だけにしぼれます。',[['雨でも','data-pt2="rain"']]],
+['疲れた・歩きたくない','疲れない所だけにしぼれます。',[['疲れない','data-pt2="easy"']]],
+['タクシーに行き先が伝わらない','宿の名前を大きく見せられます。店は「くわしく」の「店名を見せる」で。',[['宿を見せる','data-stay="1"'],['見せる言葉','data-jump="talk"']]],
+['これは高い？いくら？','ソル・Bs・ドルを円に直します。',[['円に換算','data-jump="yen"']]],
+['現金が足りない・ATM','ペルーはBanco de la Naciónが手数料なしのことが多い。ウユニはほぼ現金だけでATMが空になることもあるので、ラパスで先に下ろす。',[['お金のこと','data-jump="tips"']]],
+['スマホや財布を盗られた','まず警察（ペルー105、ボリビア110）へ。パスポートなら日本大使館。電話番号は下の「緊急の電話」。',[['緊急の電話','data-jump="sos"']]],
+['「警察だ、財布を見せろ」と言われた','渡さない。本物の警官は路上で持ち物を調べない。「警察署まで行く」と言う。',[['よくある手口','data-jump="care"']]],
+['バスや電車が止まった','ボリビアはストや燃料不足、マチュピチュ周辺は抗議や土砂崩れで止まることがある。2/25は予備日として残してある。',[['日程を見る','data-v2="schedule"'],['注意','data-jump="care"']]],
+['犬などにかまれた','すぐ水と石けんで洗って、その日のうちに病院へ（狂犬病）。',[['病院','data-jump="sos"']]],
+['お土産、日本に持ち帰れる？','コカの葉・コカ茶・コカ入りのお菓子は持ち帰れない（日本では麻薬）。肉製品もだめ。',[['持ち帰りの注意','data-jump="tips"']]]];
+$('trbl').innerHTML=TRB.map(x=>'<div class="ph"><div><div class="es" style="font-size:15.5px">'+esc(x[0])+'</div><div class="ja">'+esc(x[1])+'</div><div class="acts" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px">'+x[2].map(b=>'<button class="btn" type="button" '+b[1]+'>'+esc(b[0])+'</button>').join('')+'</div></div></div>').join('');
+
+/* ---------- メニュー ---------- */
+const MENU={pe:[
+['Ceviche','セビーチェ','生の魚（や魚介）をライムと唐辛子でしめたもの。ペルーの名物。昼に食べるもの','リマ'],
+['Tiradito','ティラディート','刺身のような薄切りの魚にソースをかけたもの','リマ'],
+['Leche de tigre','レチェ・デ・ティグレ','セビーチェの汁。小さなグラスで出てくる','リマ'],
+['Causa','カウサ','黄色いマッシュポテトに鶏や魚介をはさんだ冷たい料理','どこでも'],
+['Lomo saltado','ロモ・サルタード','牛肉・玉ねぎ・トマトの炒め物。フライドポテトとご飯つき','どこでも'],
+['Ají de gallina','アヒ・デ・ガジーナ','ほぐした鶏肉の黄色いクリーム煮。ご飯つき','どこでも'],
+['Pollo a la brasa','ポジョ・ア・ラ・ブラサ','炭火焼きの丸鶏。1/4羽（un cuarto）から頼める','どこでも'],
+['Anticuchos','アンティクーチョ','牛の心臓の串焼き。屋台や郷土料理の店で','リマ・クスコ'],
+['Chicharrón','チチャロン','豚肉を揚げたもの','どこでも'],
+['Arroz chaufa','アロス・チャウファ','ペルー風のチャーハン。中華料理店（チーファ）の定番','どこでも'],
+['Rocoto relleno','ロコト・レジェーノ','大きな唐辛子の肉詰め。辛い','クスコ'],
+['Chiriuchu','チリウチュ','クスコのお祭りの冷たい盛り合わせ（鶏・クイ・干し肉など）','クスコ'],
+['Caldo de gallina','カルド・デ・ガジーナ','鶏のスープ。市場の朝ごはんの定番','クスコ'],
+['Cuy','クイ','テンジクネズミの丸焼き。高い（1皿S/45〜70くらい）わりに食べる所は少ない','クスコ'],
+['Alpaca','アルパカ','アルパカの肉のステーキや串焼き','クスコ・マチュピチュ村'],
+['Trucha','トゥルチャ','マス。山の町でよく出る','クスコ・ラパス'],
+['Pachamanca','パチャマンカ','肉と芋を土の中で蒸し焼きにした料理','オリャンタイタンボ'],
+['Juane','フアネ','米と鶏をバナナの葉で包んで蒸したもの','イキトス'],
+['Tacacho con cecina','タカチョ・コン・セシーナ','焼いた青いバナナを丸めたものと、干した豚肉','イキトス'],
+['Picarones','ピカロネス','サツマイモとかぼちゃのドーナツ。黒蜜をかける','リマ・クスコ'],
+['Chicha morada','チチャ・モラーダ','紫トウモロコシのジュース（お酒ではない）','どこでも'],
+['Inca Kola','インカ・コーラ','黄色い甘い炭酸','どこでも'],
+['Pisco sour','ピスコ・サワー','ブドウの蒸留酒ピスコのカクテル。強い','どこでも']],
+bo:[
+['Salteña','サルテーニャ','肉と汁が入った焼いたパイ。朝〜昼の軽食。汁がこぼれやすい','ラパス・ウユニ'],
+['Api','アピ','紫トウモロコシの温かいとろっとした飲み物。朝に','ラパス・ウユニ'],
+['Sopa de maní','ソパ・デ・マニ','ピーナッツのスープ','ラパス'],
+['Pique macho','ピケ・マチョ','牛肉・ソーセージ・ポテトの山盛り。みんなで分ける量','ラパス・ウユニ'],
+['Silpancho','シルパンチョ','薄いカツに目玉焼き、ご飯、ポテト','ラパス'],
+['Sándwich de chola','サンドイッチ・デ・チョラ','豚の丸焼きをはさんだパン。屋台で','ラパス'],
+['Chairo','チャイロ','乾燥じゃがいもと肉のスープ','ラパス'],
+['Charquekan','チャルケカン','干したリャマの肉の料理','ウユニ'],
+['Llama','リャマ','リャマの肉のステーキ','ウユニ・ラパス'],
+['Paceña','パセーニャ','ラパスのビール','どこでも'],
+['Singani','シンガニ','ボリビアのブドウの蒸留酒','どこでも']]};
+const MWORD=[['pollo','鶏'],['carne / res','牛'],['cerdo / chancho','豚'],['pescado','魚'],['mariscos','魚介'],['arroz','ご飯'],['papas','じゃがいも'],['huevo','卵'],['picante','辛い'],['sin picante','辛くしない'],['agua sin gas','炭酸なしの水'],['para compartir','みんなで分ける'],['para llevar','持ち帰り'],['menú del día','日替わり定食'],['entrada','前菜'],['segundo','メイン']];
+const MTIPS=['<b>平日の昼は「Menú」の看板を探す。</b>前菜＋メイン＋飲み物でS/10〜20（約470〜930円）。だいたい12〜16時（Kiwi.com）','<b>セビーチェの店は昼だけのところが多い。</b>夜はほかの店に（SA Vacations）','<b>1皿が大きい店が多い。</b>6人なら人数分より少なめに頼んで分ける、という口コミが多い（Airbnbの地元の人・Wanderlogの口コミ）','<b>クイは高いわりに食べる所が少ない。</b>1皿S/60（約2,800円）で「お腹はふくれなかった」という声（Thatch）','<b>辛いのが苦手なら「Sin picante, por favor」。</b>店で使う言葉にも入っています','<b>高い町（クスコ・ラパス・ウユニ）に着いた日はお酒を控える。</b>着いてから48時間はお酒を飲まないように、とCDC（アメリカの疾病対策センター）','<b>ボリビアの屋台・市場は現金（Bs）で。</b>ウユニの市場の朝ごはんは2ドル（約320円）もかからないという記事（Tripbase）'];
+let mt='pe';
+function renderMenu(){$('mtab').innerHTML=[['pe','ペルー'],['bo','ボリビア']].map(([k,n])=>'<button class="chip" type="button" data-mt="'+k+'" aria-pressed="'+(mt===k)+'">'+n+'</button>').join('');
+ $('mlist').innerHTML=MENU[mt].map(m=>'<div class="ph mrow">'+(IMG['d:'+m[0]]?'<button class="mthb" type="button" data-zoom="d:'+esc(m[0])+'" aria-label="写真を大きく"><img class="mth" src="'+IMG['d:'+m[0]][0]+'" alt="" loading="lazy"></button>':'<span class="mth"></span>')+'<div><div class="es">'+esc(m[0])+' <span class="muted" style="font-weight:600;font-size:13px">'+esc(m[1])+'</span></div><div class="ja">'+esc(m[2])+'　<span class="muted">'+esc(m[3])+'</span></div></div><button class="btn" type="button" data-dish="'+esc(m[0])+'">見せる</button></div>').join('');
+ $('mword').innerHTML=MWORD.map(w=>'<span><b>'+esc(w[0])+'</b> '+esc(w[1])+'</span>').join('');
+ $('mtips').innerHTML=MTIPS.map(x=>'<li>'+x+'</li>').join('')}
+renderMenu();
+
+/* ---------- 便利 ---------- */
+const CALLS=[['ペルー 警察','105'],['ペルー 救急（SAMU）','106'],['ペルー 消防','116'],['ボリビア 警察','110'],['ボリビア 救急','118'],['ボリビア 消防','119'],['ボリビア 観光警察（英語可）','800 14 0081',1],['在ペルー日本国大使館（リマ）','+51 1 219-9500',1],['在ボリビア日本国大使館（ラパス）','+591 2 241-9110',1]];
+$('calls').innerHTML=CALLS.map(([l,n,w])=>'<a class="call'+(w?' w':'')+'" href="tel:'+n.replace(/[^\d+]/g,'')+'"><span>'+esc(l)+'</span><b>'+esc(n)+'</b></a>').join('');
+const HOSP=[['リマ','Clínica Anglo Americana','(01) 616-8900',{mn:'British American Clinic'}],['リマ','Clínica Centenario Peruano Japonesa（日本語を少し話す日系人医師）','(01) 208-8000'],['クスコ','Clínica Pardo','(084) 231718',{mt:'+51 989 431 050'}],['クスコ','Clínica Peruano Suiza','(084) 237-009',{pid:'ChIJp9Wg_lN_bpERCx5fZ7kIzn8',mt:'+51 989 316 622'}],['ラパス','Clínica Alemana','(2) 243-2521',{mt:'+591 2 2432155'}],['ラパス','Clínica Los Andes','(2) 279-3928',{nomap:1}],['ラパス','Diagnóstico Médico Gastroenterológico（日本語で内科）','7019-9228',{nomap:1}],['ウユニ','Clínica Las Carmelitas','(2) 693-3539'],['ウユニ','Clínica San Pablo','(2) 693-2645']];
+const HC={'リマ':'Lima, Peru','クスコ':'Cusco, Peru','ラパス':'La Paz, Bolivia','ウユニ':'Uyuni, Bolivia'};
+function renderHosp(){const cn=cityNow(),here=phase==='during'&&CITY[cn]?({ollanta:'クスコ',aguas:'クスコ'}[cn]||CITY[cn].n):'';let cs=[...new Set(HOSP.map(r=>r[0]))];if(cs.includes(here))cs=[here,...cs.filter(c=>c!==here)];
+$('hosp').innerHTML=cs.map(c=>'<div class="muted" style="margin:12px 0 2px;font-weight:700">'+esc(c)+(c===here?' <span class="badge b-red">今いる町</span>':'')+'</div>'+HOSP.filter(r=>r[0]===c).map(r=>{const nm=r[1].replace(/（.*/,''),o=r[3]||{};return '<div class="ph"><div><div class="es" style="font-size:15px">'+esc(nm)+'</div>'+(/（/.test(r[1])?'<div class="ja">'+esc(r[1].match(/（(.*)）/)[1])+'</div>':'')+(o.mn?'<div class="ja">Googleマップでの名前：'+esc(o.mn)+'</div>':'')+(o.mt?'<div class="ja">Googleマップの番号：<a href="tel:'+o.mt.replace(/[^\d+]/g,'')+'">'+esc(o.mt)+'</a></div>':'')+(o.nomap?'<div class="ja">Googleマップでは見つからなかった</div>':'')+'</div><div class="hb"><a class="btn" href="tel:'+r[2].replace(/[^\d+]/g,'')+'">'+esc(r[2])+'</a>'+(o.nomap?'':'<a class="btn" href="'+gmap(nm+', '+HC[c],o.pid)+'" target="_blank" rel="noopener" aria-label="'+esc(nm)+'の地図">'+ic('pin')+'</a>')+'</div></div>'}).join('')).join('')}
+renderHosp();
+const PH=[['¿Cuánto cuesta?','クアント・クエスタ','いくらですか'],['La cuenta, por favor','ラ・クエンタ、ポル・ファボール','お会計お願いします'],['Somos seis','ソモス・セイス','6人です'],['Sin picante, por favor','シン・ピカンテ','辛くしないでください'],['¿Dónde está el baño?','ドンデ・エスタ・エル・バニョ','トイレはどこですか'],['¿Me hace un descuento?','メ・アセ・ウン・デスクエント','安くしてくれますか'],['¿Aceptan tarjeta?','アセプタン・タルヘタ','カードは使えますか'],['¿Puedo tomar una foto?','プエド・トマール・ウナ・フォト','写真を撮ってもいいですか'],['Me siento mal. Necesito un médico.','メ・シエント・マル。ネセシト・ウン・メディコ','気分が悪い。医者が必要です'],['No, gracias','ノ・グラシアス','いいえ、結構です'],['¡Ayuda! ¡Policía!','アユーダ！ポリシーア！','助けて！警察！'],['Hola / Gracias','オラ / グラシアス','こんにちは / ありがとう']];
+$('phrases').innerHTML=PH.map((p,i)=>'<div class="ph"><div><div class="es">'+esc(p[0])+'</div><div class="ja">'+esc(p[2])+'　<span style="opacity:.8">'+esc(p[1])+'</span></div></div><button class="btn pri" type="button" data-ph="'+i+'">見せる</button></div>').join('');
+const RATE={sol:[46.66,'1ソル≒46.66円'],bs:[13.3,'1Bs≒13.3円'],usd:[160,'1ドル≒160円']};
+const PRE={sol:[5,10,20,50,100],bs:[10,20,50,100,200],usd:[1,5,10,20,50]};
+function calc(){const a=parseFloat($('amt').value)||0,cu=$('cur').value,r=RATE[cu];$('yenout').innerHTML=Math.round(a*r[0]).toLocaleString('ja-JP')+'円<small>'+esc(r[1])+'</small>';$('presets').innerHTML=PRE[cu].map(v=>'<button class="chip" type="button" data-pre="'+v+'">'+v+'</button>').join('')}
+const RISKS=['<b>リマ：携帯のひったくり。</b>歩きながらスマホを見ない。使うときは店の中で。ミラフローレスやバランコでも起きている','<b>タクシーはアプリで呼ぶ。</b>流しのタクシーや、空港で声をかけてくる客引きには乗らない','<b>ラパス：偽警官。</b>路上で「財布やパスポートを見せろ」と言われても渡さない。本物の警官は路上で所持品を調べない。「警察署まで行く」と言う','<b>ラパスの空港とバスターミナルで拾ったタクシー</b>が強盗に使われた例がある。ホテルで無線タクシーを呼んでもらい、ナンバーを控える','<b>夜行バス・ターミナル：</b>荷物は足元か膝の上に。ターミナルの周りは早朝と夜に犯罪が増える','<b>ボリビア入国：</b>入国スタンプが押されたか、その場で確認','<b>ボリビアの燃料不足・スト：</b>バスやツアーが急に止まることがある。2/25の予備日は残す','<b>マチュピチュ周辺：</b>抗議や土砂崩れで鉄道が止まることがある'];
+const HEALTH=['<b>高山病：</b>着いて6〜12時間で頭痛・吐き気など。着いた日は休む、水を多めに、お酒・熱いシャワー・運動を避ける。重いときは低い所へ下りる','<b>水道水は飲まない。</b>ペットボトルの水を買う','<b>蚊：</b>イキトスは黄熱とデング熱。虫よけ・長袖。帰国後に熱が出たら旅行先を医師に伝える','<b>犬などにかまれたら：</b>すぐ水と石けんで洗い、その日のうちに病院へ（狂犬病）','<b>紫外線：</b>高地はとても強い。サングラスと日焼け止め','<b>ペルーの公衆衛生非常事態</b>（2026年12月13日から90日間）：デング熱とはしかが増えている'];
+const TIPS=['<b>時差：</b>ペルーは日本より14時間遅れ、ボリビアは13時間遅れ','<b>ペルーのATM：</b>Banco de la Nación は手数料がかからないことが多い（1回S/400まで）。ほかは1回S/15〜36。「ドルで払う？」と聞かれたら断ってソルを選ぶ','<b>ボリビア：</b>ウユニはほぼ現金のみ。ATMが空になることがあるので、ラパスで先に下ろす','<b>お札：</b>小さい店で100・200ソル札は断られやすい。10・20ソル札を多めに','<b>通信：</b>ペルーとボリビアは別の回線。両国で使える中南米のeSIMもある。ウユニ塩湖の奥は電波がとても弱い','<b>電源：</b>どちらも220V、プラグはA（日本と同じ）とC。スマホの充電器はたいていそのまま使える。100V専用のドライヤーなどは壊れる','<b>トイレ：</b>紙は流さず横のゴミ箱へ。公衆トイレは紙がないことが多く、1〜2ソルの有料のところも','<b>チップ：</b>ペルーのレストランは10%くらい。ボリビアはペルーほど期待されていない','<b>日本に持ち帰れない：</b>コカの葉・コカ茶・コカ入りのお菓子（日本では麻薬）、肉製品。お酒は1人3本まで免税'];
+$('risks').innerHTML=RISKS.map(r=>'<li>'+r+'</li>').join('');$('health').innerHTML=HEALTH.map(r=>'<li>'+r+'</li>').join('');$('tipsl').innerHTML=TIPS.map(r=>'<li>'+r+'</li>').join('');
+const WX=[['リマ','25〜28℃','20〜22℃','半袖。日差しが強い'],['イキトス','32℃','22℃','蒸し暑い。雨が多い'],['クスコ','18℃前後','5〜7℃','重ね着と雨具'],['マチュピチュ','19℃前後','7℃前後','午後に雨が多い'],['ラパス','14℃','5℃','フリースやダウン'],['ウユニ','17℃','4〜8℃','防寒着。朝日・星空ツアーは特に寒い']];
+$('wxt').innerHTML=WX.map(r=>'<tr>'+r.map((c,i)=>'<td>'+(i?esc(c):'<b>'+esc(c)+'</b>')+'</td>').join('')+'</tr>').join('');
+const CHECKS=['ESTA（帰りのニューヨーク乗り継ぎで必要。公式サイト esta.cbp.dhs.gov、$40.27）','黄熱ワクチン（入国の10日前まで。1月中に）','パスポートの残りが6か月以上・空きページ','海外旅行保険（カード付帯で足りるか）','はしかの予防接種2回（母子手帳で確認）','たびレジに登録','Visit Japan Web（帰国用）','ダイアモックス（日本で処方）','eSIM（ペルー・ボリビア）','現金のドル','変換プラグ（Cタイプ）','雨具（薄手のレインジャケット）','防寒着（フリース・薄いダウン）','虫よけ・日焼け止め・サングラス','整腸剤・下痢止め・常備薬','モバイルバッテリー','スマホの防水ケース','ティッシュ'];
+const SK='trip-checks-v1';let done={};try{done=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){done={}}
+function renderChecks(){const n=CHECKS.filter((c,i)=>done[i]).length;$('bagn').textContent=n+' / '+CHECKS.length;$('checks').innerHTML=CHECKS.map((c,i)=>'<label class="chk'+(done[i]?' done':'')+'" for="ck'+i+'"><input type="checkbox" id="ck'+i+'" data-ck="'+i+'"'+(done[i]?' checked':'')+'><span>'+esc(c)+'</span></label>').join('')}
+
+/* ---------- 見せる画面 ---------- */
+let lastFocus=null;
+
+function imgFig(k,cap,cls){const x=IMG[k];if(!x)return '';return '<figure class="'+(cls||'pic')+'"><img src="'+x[0]+'" alt="'+esc(cap)+'" loading="lazy" decoding="async"><figcaption>'+esc(cap)+'<span>撮影 '+esc(x[1]||'不明')+'・'+esc(x[2])+'・Wikimedia Commons</span></figcaption></figure>'}
+const DNAME=k=>{const m=[...MENU.pe,...MENU.bo].find(x=>'d:'+x[0]===k);return m?m[1]:''};
+function shopPic(s){const k='s:'+SHOPS.indexOf(s);if(!IMG[k])return '';const n=IMG[k][4]||'';return imgFig(k,s.n+(n?'：'+n:''))}
+const SAY=[['Somos seis.','6人です'],['¿Qué me recomienda?','おすすめは何ですか？'],['Sin picante, por favor.','辛くしないでください'],['¿Aceptan tarjeta?','カードは使えますか？'],['La cuenta, por favor.','お会計をお願いします'],['¿Podemos pagar por separado?','別々に払えますか？']];
+const gdir=(q,pid)=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+(pid?'&destination_place_id='+pid:'');
+const gimg=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q);
+let detOpen=false;
+function openDet(i){const s=SHOPS[i];if(!s)return;const q=s.q||(s.n+', '+CITY[s.c].es+', '+CITY[s.c].cc);const k=Math.min(5,s.k);
+ let h='<div class="sub">'+esc(CITY[s.c].n)+'・'+esc(s.t)+'</div><h2>'+esc(s.n)+'</h2><div class="stars">'+Array.from({length:5},(_,j)=>'<i class="'+(j<k?'on':'')+'"></i>').join('')+'<span class="muted">&nbsp;勧めていたサイト '+s.k+'</span></div>';
+ h+=shopPic(s)+'<div class="dsec"><h3>写真</h3>'+(IMG['s:'+i]?'':'<p class="muted" style="margin:0 0 8px;font-size:13px">この店の写真は自由に使えるものが見つからなかったので、Googleマップで見てください。</p>')+'<div class="ph2"><a href="'+gmap(q,s.pid)+'" target="_blank" rel="noopener">'+ic('pin')+'お店の写真・口コミ<br><span class="muted" style="font-weight:600;font-size:12px">Googleマップ</span></a><a href="'+gimg(s.n+' '+CITY[s.c].es)+'" target="_blank" rel="noopener">'+ic('food')+'料理の写真を探す<br><span class="muted" style="font-weight:600;font-size:12px">Google画像検索</span></a></div></div>';
+ h+='<div class="dsec"><h3>どんな店</h3>'+(s.p?'<div class="p" style="display:inline-block;margin-bottom:6px">'+esc(s.p)+'</div>':'')+(s.m?'<div>'+esc(s.m)+'</div>':'')+(s.fe?'<div style="margin-top:6px"><b style="color:var(--ok)">雰囲気</b> '+esc(s.fe)+'</div>':'')+'<div class="muted" style="margin-top:6px">'+ic('pin')+' '+esc(s.a)+'</div><div class="dtags" style="margin-top:10px">'+s.s.map(x=>'<span>'+esc(SCN[x]||x)+'</span>').join('')+'</div></div>';
+ if(s.od)h+='<div class="dsec"><h3>何を頼む（口コミ・ガイドより）</h3><div>'+esc(s.od)+'</div><button class="lnk" type="button" data-jump="menu" style="margin-top:8px">料理の名前の意味を見る</button></div>';
+ if(s.w){const ord=[1,2,3,4,5,6,0],td=now.getDay();const off=DAYS.filter(x=>(x.c===s.c||x.c0===s.c)&&s.w[pd(x.d).getDay()]&&!s.w[pd(x.d).getDay()].length).map(x=>dayLabel(x)+'（'+WDJ[pd(x.d).getDay()]+'）');
+  h+='<div class="dsec"><h3>営業時間</h3>'+(phase==='during'?'<div style="font-weight:800;margin-bottom:6px">'+(openNow(s)?'<span class="badge b-ok">今は開いている時間</span>':'<span class="badge b-no">今は閉まっている時間</span>')+'</div>':'')+'<table>'+ord.map(d=>'<tr class="'+(phase==='during'&&d===td?'td':'')+'"><td class="w">'+WDJ[d]+'</td><td>'+esc(segTxt(s.w[d]))+'</td></tr>').join('')+'</table>'+(off.length?'<div class="off" style="color:var(--red);font-weight:800;margin-top:8px">旅行中の '+esc(off.join('・'))+' は休み</div>':'')+'<div class="muted" style="font-size:12.5px;margin-top:6px">'+esc(s.hs?s.hs+'の情報（Googleマップに出ていなかったため）':'Googleマップの情報（2026年12月に確認）')+'。「?」は分からない日</div></div>'}
+ else h+='<div class="dsec"><h3>営業時間</h3><div class="muted">Googleマップで時間を確かめられませんでした。行く前に地図で確認してください。</div></div>';
+ h+='<div class="dsec"><h3>行く</h3><div class="acts2"><a class="btn pri" href="'+gdir(q,s.pid)+'" target="_blank" rel="noopener">'+ic('map')+'ここまでの道</a><a class="btn" href="'+gmap(q,s.pid)+'" target="_blank" rel="noopener">'+ic('pin')+'地図で開く</a><button class="btn" type="button" data-showname="'+esc(s.n)+'">店名を見せる</button><button class="btn" type="button" data-share="'+i+'">みんなに送る</button></div></div>';
+ h+='<div class="dsec"><h3>お店で使う言葉（押すと大きく）</h3>'+SAY.map((p,j)=>'<div class="dsay"><span><b>'+esc(p[0])+'</b><span class="muted">'+esc(p[1])+'</span></span><button class="btn" type="button" data-say="'+j+'">見せる</button></div>').join('')+'</div>';
+ $('detb').innerHTML=h;$('detb').scrollTop=0;$('det').classList.add('on');if(!detOpen){history.pushState({det:1},'');detOpen=true}$('detx').focus()}
+function closeDet(fromPop){if(!detOpen)return;$('det').classList.remove('on');detOpen=false;if(!fromPop)history.back()}
+addEventListener('popstate',()=>{if(detOpen){$('det').classList.remove('on');detOpen=false}});
+$('detx').addEventListener('click',()=>closeDet());
+addEventListener('keydown',e=>{if(e.key==='Escape'&&detOpen&&!$('show').classList.contains('on'))closeDet()});
+async function shareShop(i){const s=SHOPS[i],q=s.q||(s.n+', '+CITY[s.c].es);const url=gmap(q,s.pid),txt=s.n+'（'+CITY[s.c].n+'・'+s.t+'）';try{if(navigator.share){await navigator.share({title:s.n,text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}try{await navigator.clipboard.writeText(txt+' '+url);toast('コピーしました。LINEに貼ってください')}catch(e){toast('送れませんでした')}}
+
+const PTAG={all:'全部',gap:'今の空き時間に',night:'夜',rain:'雨でも',easy:'疲れない',free:'無料',thrill:'スリル'};
+const PC=['all','lima','iquitos','ollanta','aguas','cusco','lapaz','uyuni'];
+let pc='all',pt='all',pAuto=false;
+function gapH(){const nx=EVENTS.find(e=>e.t>now);let g=nx?(nx.t-now)/36e5:Math.max(0,24-now.getHours()-1);return Math.max(0,g)}
+function gapLabel(){const g=gapH();return g>=10?'今日は時間がたっぷり':'次の予定まで'+(g>=1?Math.floor(g)+'時間':'')+(g<1?Math.round(g*60)+'分':'')}
+function actOpen(a,dt){if(a.cl&&a.cl.includes(dt.getDay()))return false;if(!a.o)return null;const h=dt.getHours()+dt.getMinutes()/60;return h>=a.o[0]&&h<a.o[1]}
+function setPlayAuto(){const c=cityNow();if(inTrip(c)){pc=c;pt='gap';pAuto=true}else{pc='all';pt='all';pAuto=false}}
+function renderActs(){
+ $('pcity').innerHTML=PC.map(v=>'<button class="chip" type="button" data-pc="'+v+'" aria-pressed="'+(v===pc)+'">'+esc(v==='all'?'全部の町':CITY[v].n.replace('アグアスカリエンテス','マチュピチュ村'))+'</button>').join('');
+ $('ptag').innerHTML=Object.keys(PTAG).filter(k=>k!=='gap'||phase==='during').map(v=>'<button class="chip" type="button" data-pt="'+v+'" aria-pressed="'+(v===pt)+'">'+esc(PTAG[v])+'</button>').join('');
+ const g=gapH();const pa=$('pauto');
+ if(pt==='gap'){pa.hidden=false;pa.innerHTML=ic('info')+'<span>'+esc(gapLabel())+'。この時間で行けて、今開いているもの</span><button type="button" id="pautooff">解除</button>'}else pa.hidden=true;
+ let L=ACTS.filter(a=>(pc==='all'||a.c===pc)&&(pt==='all'||pt==='gap'||a.g.includes(pt)));
+ if(pt==='gap')L=L.filter(a=>!a.g.includes('closed')&&a.d<=g&&actOpen(a,now)!==false);
+ $('acts').innerHTML=L.length?L.map(a=>{const op=phase==='during'?actOpen(a,now):null;return '<article class="act'+(a.g.includes('closed')?' closed':'')+'">'+imgFig('a:'+ACTS.indexOf(a),a.n+'（イメージ）')+'<div class="n">'+esc(a.n)+(a.g.includes('closed')?' <span class="badge b-no">閉鎖中の情報あり</span>':'')+(op===false?' <span class="badge b-no">今は閉まっている時間</span>':'')+'</div><div class="muted" style="font-size:13px">'+esc(CITY[a.c].n)+'</div><div class="t">'+esc(a.t)+'</div><div class="meta">'+(a.dt?'<b>時間</b><span>'+esc(a.dt)+'</span>':'')+(a.h?'<b>開いている</b><span>'+esc(a.h)+'</span>':'')+(a.p?'<b>料金</b><span>'+esc(a.p)+'</span>':'')+'</div>'+(a.m?'<div class="m">'+esc(a.m)+'</div>':'')+'<div class="acts"><a class="btn pri" href="'+gimg(a.q.split(',')[0])+'" target="_blank" rel="noopener">'+ic('walk')+'写真を見る</a><a class="btn" href="'+gmap(a.q)+'" target="_blank" rel="noopener">'+ic('pin')+'地図</a><a class="btn" href="'+gdir(a.q)+'" target="_blank" rel="noopener">'+ic('map')+'ここまでの道</a></div></article>'}).join(''):'<div class="empty">'+(pt==='gap'?'今の空き時間に合うものは見つかりませんでした。':'この条件のものはありません。')+'<br><button class="btn" type="button" id="ploosen" style="margin-top:10px">全部を見る</button></div>';
+}
+function showBig(es,ja){lastFocus=document.activeElement;$('show-es').textContent=es;$('show-ja').textContent=ja||'';$('show').classList.add('on');$('showx').focus()}
+function hideBig(){$('show').classList.remove('on');if(lastFocus)lastFocus.focus()}
+$('show').addEventListener('click',e=>{if(e.target.id==='show'||e.target.id==='showx'||e.target.closest('.es,.ja'))hideBig()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('show').classList.contains('on'))hideBig()});
+
+/* ---------- 画面の切り替え ---------- */
+const VIEWS=['home','schedule','map','food','play','info'];
+let lastV=null,pendingJump=null;
+function route(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'home';
+  VIEWS.forEach(x=>$(x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav.tab a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='map')requestAnimationFrame(()=>{drawMap();renderCity()});
+  if(v==='schedule')requestAnimationFrame(renderStrip);
+  if(v==='home')renderHome();
+  if(pendingJump){const id=pendingJump;pendingJump=null;requestAnimationFrame(()=>{const el=$(id);if(el)el.scrollIntoView({block:'start'})})}
+  else if(lastV!==v)window.scrollTo(0,0);
+  lastV=v;
+}
+const go=(v,jump)=>{pendingJump=jump||null;if(location.hash==='#'+v)route();else location.hash=v};
+const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1700)};
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-city],[data-det]');if(!t)return;const d=t.dataset;
+  if(d.day!==undefined){setDay(+d.day);go('schedule');return}
+  if(d.sel!==undefined){setDay(+d.sel);return}
+  if(t.id==='prev'){setDay(sel-1);return}
+  if(t.id==='nxt'){setDay(sel+1);return}
+  if(d.food){if(d.food==='now')setAuto();else{fc=d.food;fs='all';autoOn=false}fq='';$('q').value='';renderShops();go('food');return}
+  if(d.fc){fc=d.fc;autoOn=false;renderShops();return}
+  if(d.fs){fs=d.fs;autoOn=false;renderShops();return}
+  if(t.id==='autooff'||t.id==='loosen'){fs='all';autoOn=false;if(t.id==='autooff')fc='all';renderShops();return}
+  if(d.city){selCity=d.city;if(!$('map').classList.contains('on'))go('map');else{drawMap();renderCity()}return}
+  if(d.jump){if(detOpen)closeDet(true);go('info',d.jump);return}
+  if(d.ph!==undefined){const p=PH[+d.ph];showBig(p[0],p[2]);return}
+  if(d.showname){showBig(d.showname,'このお店に行きたいです');return}
+  if(d.zoom){const x=IMG[d.zoom];if(x){$('zoomi').src=x[0];$('zoomc').textContent=(DNAME(d.zoom)||'')+'　撮影 '+x[1]+'・'+x[2]+'・Wikimedia Commons';$('zoom').hidden=false}return}
+  if(d.dish){showBig(d.dish,'これをください');return}
+  if(d.mt){mt=d.mt;renderMenu();return}
+  if(d.det!==undefined){openDet(+d.det);return}
+  if(d.play){setPlayAuto();renderActs();go('play');return}
+  if(d.fs2){const c=cityNow();fc=inTrip(c)?c:'all';fs=d.fs2;autoOn=false;fq='';$('q').value='';renderShops();go('food');return}
+  if(d.pt2){const c=cityNow();pc=inTrip(c)?c:'all';pt=d.pt2;pAuto=false;renderActs();go('play');return}
+  if(d.v2){go(d.v2);return}
+  if(d.pc){pc=d.pc;if(pt==='gap')pt='all';renderActs();return}
+  if(d.pt){pt=d.pt;renderActs();return}
+  if(t.id==='pautooff'||t.id==='ploosen'){pt='all';if(t.id==='ploosen')pc='all';renderActs();return}
+  if(d.share!==undefined){shareShop(+d.share);return}
+  if(d.say!==undefined){const p=SAY[+d.say];showBig(p[0],p[1]);return}
+  if(d.stay){const x=phase==='during'?DAYS[cur]:DAYS.find(y=>y.stay);const s=x&&x.stay&&!/バス/.test(x.stay)?x.stay:(DAYS.find((y,i)=>i>cur&&y.stay&&!/バス/.test(y.stay))||{}).stay;showBig(s||'宿の情報がありません','このホテルまでお願いします');return}
+  if(d.pre){$('amt').value=d.pre;calc();return}
+});
+document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.pt,span[data-det]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('q').addEventListener('input',e=>{fq=e.target.value;if(fq&&autoOn){fc='all';fs='all';autoOn=false}renderShops()});
+$('amt').addEventListener('input',calc);$('cur').addEventListener('change',calc);
+document.addEventListener('change',e=>{const c=e.target.dataset&&e.target.dataset.ck;if(c===undefined)return;done[c]=e.target.checked;try{localStorage.setItem(SK,JSON.stringify(done))}catch(x){}renderChecks();});
+addEventListener('hashchange',route);
+const mro=new ResizeObserver(()=>{if($('map').classList.contains('on'))drawMap()});mro.observe($('mapsvg'));
+
+renderStrip();renderDay();$('ov').innerHTML=overview();renderShops();setPlayAuto();renderActs();renderChecks();calc();route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<div id="zoom" hidden role="dialog" aria-label="写真"><button type="button" id="zoomx" class="btn">閉じる</button><img id="zoomi" alt=""><p id="zoomc"></p></div>
+<script>document.getElementById('zoom').addEventListener('click',()=>{document.getElementById('zoom').hidden=true})</script>
+</body>
+</html>
