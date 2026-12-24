@@ -5,6 +5,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>南米卒業旅行アプリ</title>
+<meta name="theme-color" content="#0e6b74">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="南米trip">
+<script>if(/github\.io$/.test(location.hostname)){document.write('<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">')}</script>
 <meta name="claude:search" content="ペルーとボリビアを回る旅行のためのスマホ向けガイドアプリ。今日の予定と次の予定までの時間、日ごとの日程、ルートの地図、町と時間に合わせたご飯の店、緊急連絡先、店員に見せる大きなスペイン語、円への換算、持ち物チェックを下のタブで切り替えて使う。アンデスの山の絵と赤・藍・黄の配色で、旅のしおりや旅程表アプリに近い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -29,7 +33,7 @@ section.v{display:none}section.v.on{display:block}
 
 /* ---- ホーム ---- */
 .hero{position:relative;color:#fff;background:#2a3a8c;overflow:hidden}
-.hero svg.scene{display:block;width:100%;height:clamp(250px,46vh,380px)}
+.hero svg.scene{display:block;width:100%;height:clamp(210px,34vh,320px)}
 .hero .txt{position:absolute;inset:auto 0 0 0;padding:0 16px 54px;max-width:720px;margin:0 auto}
 .hero .kick{font-size:15px;font-weight:700;opacity:.92}
 .hero h1{text-wrap:balance;font-size:clamp(28px,7.6vw,44px);font-weight:900;line-height:1.08;margin-top:2px;text-shadow:0 1px 12px rgba(0,0,0,.25)}
@@ -76,7 +80,7 @@ section.v{display:none}section.v.on{display:block}
 .card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:12px}
 .card h3{font-size:17px;font-weight:800;margin-bottom:6px}
 .badge{display:inline-block;font-size:12px;font-weight:700;border-radius:7px;padding:2px 8px;line-height:1.5;white-space:nowrap}
-.b-ok{background:var(--ok2);color:var(--ok)}.b-no{background:var(--warn2);color:var(--warn)}.b-red{background:var(--pri);color:#fff}
+.b-ok{background:var(--ok2);color:var(--ok)}.b-warn{background:var(--gold2);color:var(--gold)}.b-no{background:var(--warn2);color:var(--warn)}.b-red{background:var(--pri);color:#fff}
 .muted{color:var(--sub);font-size:14px}
 .foot{color:var(--sub);font-size:13px;margin:14px 2px}
 svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -229,6 +233,7 @@ nav.tab a[aria-current=page] svg{stroke-width:2.4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>#offbar{position:fixed;left:0;right:0;top:0;z-index:60;background:#b42318;color:#fff;font-size:13px;font-weight:700;padding:calc(env(safe-area-inset-top) + 6px) 12px 6px;text-align:center}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -314,7 +319,7 @@ nav.tab a[aria-current=page] svg{stroke-width:2.4}
 <section class="v" id="food" aria-label="ご飯">
  <div class="wrap">
   <div class="appbar"><h1>ご飯</h1>
-   <input class="search" id="q" type="search" placeholder="店の名前や料理で探す（例：セビーチェ）" aria-label="店を探す" autocomplete="off">
+   <input class="search" id="q" type="search" placeholder="店名・料理で探す（例：セビーチェ）" aria-label="店を探す" autocomplete="off">
   </div>
   <div class="auto" id="auto" hidden></div>
   <div class="chips" id="fcity" role="group" aria-label="町"></div>
@@ -694,6 +699,9 @@ function timeScene(){const h=now.getHours();return h>=5&&h<10?'morning':h<15&&h>
 /* 営業時間が分かっている店：今開いているか（分からない店は null） */
 function openAt(x,dt){const hr=dt.getHours()+dt.getMinutes()/60,wd=dt.getDay();if(x.w){const td=x.w[wd],yd=x.w[(wd+6)%7];if(yd&&yd.some(([a,b])=>b>24&&hr+24<b))return true;if(!td)return null;return td.some(([a,b])=>hr>=a&&hr<b)}if(!x.h)return null;let h2=hr;const [a,b]=x.h;if(b&&b>24&&h2<5)h2+=24;if(a!==null&&h2<a)return false;if(b!==null&&h2>=b)return false;return true}
 function openNow(x){return openAt(x,now)}
+/* 今の営業が終わるまでの分（分からなければ null） */
+function closeIn(x){if(!x.w)return null;const hr=now.getHours()+now.getMinutes()/60,wd=now.getDay(),yd=x.w[(wd+6)%7],td=x.w[wd];if(yd)for(const [a,b] of yd)if(b>24&&hr+24<b)return Math.round((b-24-hr)*60);if(td)for(const [a,b] of td)if(hr>=a&&hr<b)return b>=24&&a===0?null:Math.round((b-hr)*60);return null}
+function rankNow(x){const o=openNow(x);let r=o===true?300:o===false?0:150;const c=closeIn(x);if(o===true&&c!==null&&c<45)r-=120;const ts=timeScene();if(x.s.includes(ts))r+=60;else{const day=['morning','lunch','cheap'],night=['group','late'];if(night.includes(ts)&&x.s.length&&x.s.every(v=>v==='morning'||v==='lunch'))r-=60;if(ts==='morning'&&x.s.length&&x.s.every(v=>night.includes(v)))r-=60}return r+x.k}
 const WDJ=['日','月','火','水','木','金','土'];
 const hm=v=>{v=v>=24?v-24:v;const h=Math.floor(v),m=Math.round((v-h)*60);return h+':'+String(m).padStart(2,'0')};
 const segTxt=s=>!s?'?':!s.length?'休み':s.map(([a,b])=>a===0&&b===24?'24時間':hm(a)+'〜'+hm(b)).join('、');
@@ -709,7 +717,7 @@ function oneLine(s){if(!s)return '';let x=s.split('。')[0];return x.length>42?x
 function shopCard(s){const i=SHOPS.indexOf(s),op=phase==='during'&&s.w?openNow(s):null,y=yenShort(s.p),h=todayHrs(s),o=odShort(s.od);
  const off=s.w?DAYS.filter(x=>(x.c===s.c||x.c0===s.c)&&s.w[pd(x.d).getDay()]&&!s.w[pd(x.d).getDay()].length&&!(phase==='during'&&x.d<tk)).map(x=>dayLabel(x)+'（'+WDJ[pd(x.d).getDay()]+'）'):[];
  return '<article class="shop sc">'+shopPic(s)+
- '<div class="top"><span class="n" data-det="'+i+'" role="button" tabindex="0">'+esc(s.t)+'</span>'+(op===true?'<span class="badge b-ok">営業中</span>':op===false?'<span class="badge b-no">閉まっている</span>':'')+'</div>'+
+ '<div class="top"><span class="n" data-det="'+i+'" role="button" tabindex="0">'+esc(s.t)+'</span>'+(op===true&&closeIn(s)!==null&&closeIn(s)<=60?'<span class="badge b-warn">あと'+closeIn(s)+'分で閉店</span>':op===true?'<span class="badge b-ok">営業中</span>':op===false?'<span class="badge b-no">閉まっている</span>':'')+'</div>'+
  '<div class="kind">'+esc(s.n)+'<span class="muted">　'+esc(CITY[s.c].sh2||CITY[s.c].n)+'</span></div>'+(s.m&&!o?'<div class="why">'+esc(oneLine(s.m))+'</div>':'')+
  '<div class="facts">'+(y?'<span class="f fy">'+esc(y)+'</span>':'')+(h?'<span class="f hr">'+ic('clock')+esc(h)+'</span>':'')+(s.k>=3?'<span class="f rec">★ '+s.k+'サイト推薦</span>':'')+'</div>'+
  (off.length?'<div class="offd">'+esc(off.join('・'))+'は休み</div>':'')+
@@ -722,7 +730,7 @@ function renderShops(){
   const q=fq.trim().toLowerCase();
   let list=SHOPS.filter(s=>(fc==='all'||s.c===fc)&&(fs==='all'||s.s.includes(fs))&&(!q||(s.n+s.a+s.t+s.m+(s.od||'')+CITY[s.c].n).toLowerCase().includes(q)));
   if(autoOn)list=list.filter(x=>openNow(x)!==false);
-  if(fc!=='all')list=list.slice().sort((a,b)=>{if(phase==='during'){const oa=openNow(a)===true?1:openNow(a)===false?-1:0,ob=openNow(b)===true?1:openNow(b)===false?-1:0;if(oa!==ob)return ob-oa}return b.k-a.k});
+  if(fc!=='all')list=list.slice().sort((a,b)=>phase==='during'?rankNow(b)-rankNow(a):b.k-a.k);
   $('shops').innerHTML=(list.length?'<p class="ph-note" style="margin:4px 2px 8px">店名か「くわしく」で、写真・営業時間・頼み方が見られます。</p>':'')+(list.length?list.map(shopCard).join(''):'<div class="empty">この条件の店はありません。<br><button class="btn" type="button" id="loosen" style="margin-top:10px">場面を「全部」にする</button></div>');
   if(list.length)$('shops').insertAdjacentHTML('beforeend','<p class="note">時計マークの営業時間は、ほとんどがGoogleマップの情報（2026年12月に確認）。Googleマップに出ていない店はほかのサイトの情報で、「くわしく」に出どころを書いています。祝日などで変わることがあります。</p>');
   document.querySelectorAll('#fcity [aria-pressed=true],#fscene [aria-pressed=true]').forEach(b=>{const r=b.parentElement;r.scrollLeft=b.offsetLeft-r.offsetLeft-16});
@@ -733,6 +741,9 @@ function renderShops(){
 /* ---------- 困った時 ---------- */
 const TRB=[
 ['お腹がすいた','今いる町で、今開いている店を出します。',[['今開いている店','data-food="now"']]],
+['電波がない・オフラインで見たい','旅行用のサイト（github.io）は、一度開いておけば電波がなくても予定・店・言葉が見られます。Safariの共有ボタン→「ホーム画面に追加」で、アプリのように開けます。Googleマップは電波がないと開けないので、町の地図を前もってオフライン保存しておく。',[['日程を見る','data-v2="schedule"']]],
+['友達とはぐれた','今夜の宿を集合場所にすると決めやすい。宿の名前は大きく見せられるので、タクシーで向かえます。',[['宿を見せる','data-stay="1"']]],
+['トイレに行きたい','お金がかかるトイレが多く、紙がないこともあるので、小銭と紙を持ち歩く。「トイレはどこ？」は見せる言葉にあります。',[['見せる言葉','data-jump="talk"']]],
 ['6人で入れる店がない','6人で夕食に向く店だけにしぼれます。',[['6人で夕食','data-fs2="group"']]],
 ['夜遅くてお店がない','遅くまで開いている店だけにしぼれます。',[['深夜','data-fs2="late"']]],
 ['メニューが読めない・何を頼めばいい','料理名の意味と、店ごとの「頼むなら」を見られます。料理名は押すと大きく出るので、指さして頼めます。',[['メニューの読み方','data-jump="menu"']]],
@@ -931,6 +942,8 @@ renderStrip();renderDay();$('ov').innerHTML=overview();renderShops();setPlayAuto
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 <div id="zoom" hidden role="dialog" aria-label="写真"><button type="button" id="zoomx" class="btn">閉じる</button><img id="zoomi" alt=""><p id="zoomc"></p></div>
+<div id="offbar" hidden>電波なし：保存してある内容を表示しています（地図アプリやGoogleマップは開けません）</div>
+<script>(function(){var b=document.getElementById('offbar');function u(){b.hidden=navigator.onLine}addEventListener('online',u);addEventListener('offline',u);u();if('serviceWorker' in navigator&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(r){try{var l=[];for(var k in IMG)l.push(IMG[k][0]);r.active&&r.active.postMessage({pre:l})}catch(e){}}).catch(function(){})}})()</script>
 <script>document.getElementById('zoom').addEventListener('click',()=>{document.getElementById('zoom').hidden=true})</script>
 </body>
 </html>
